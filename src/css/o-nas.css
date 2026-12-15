@@ -1,0 +1,287 @@
+/* O nas — style sekcji tej strony. Fonty, kolory, nagłówek
+   i stopka są w css/wspolne.css (dołączany wcześniej). */
+
+:root {
+  /* Zdjęcie Rynku przypięte do okna, przyciemnienie i cień jasnego
+     tekstu na nim */
+  --rynek: url("../img/kamienica.jpg") center / cover fixed;
+  --przyciemnienie: rgb(20 27 41 / 0.45);
+  --cien: 0 0 10px rgb(20 27 41 / 0.5), 0 2px 28px rgb(20 27 41 / 0.8);
+}
+
+/* =========================================================================
+   WSTĘP — pasek menu, pod nim stałe zdjęcie Rynku i jasne pole:
+   tytuł | zdanie i odnośniki, na dnie pola kremowy pas czterech faktów
+   ========================================================================= */
+
+.wstep {
+  background: var(--krem);
+}
+
+/* Stałe tło: zdjęcie przypięte do okna, pole przewija się po nim */
+.wstep__scena {
+  padding: 24vh var(--pad) 16vh clamp(6rem, 16vw, 20rem);
+  background: var(--rynek);
+}
+
+.wstep__pole {
+  --pole-x: clamp(2rem, 3.5vw, 4rem);
+  --pole-y: clamp(2.25rem, 3vw, 3.5rem);
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(2rem, 2.75vw, 3rem) clamp(3rem, 5vw, 6rem);
+  padding: var(--pole-y) var(--pole-x);
+  background: var(--papier);
+}
+
+.wstep__tytul {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 5.2vw, 7rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.wstep__lead {
+  max-width: 36ch;
+  color: var(--tekst-2);
+  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  line-height: 1.6;
+}
+
+.wstep__odnosniki {
+  display: flex;
+  gap: clamp(2rem, 3vw, 3.5rem);
+  margin-top: clamp(1.5rem, 2.2vw, 2.5rem);
+}
+
+/* Fakty na kremowym pasku na dnie pola */
+.wstep__fakty {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.2vw, 2.5rem);
+  margin: 0 calc(-1 * var(--pole-x)) calc(-1 * var(--pole-y));
+  padding: clamp(1.5rem, 2vw, 2.25rem) var(--pole-x);
+  background: var(--krem);
+}
+
+.wstep__fakty li {
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+.wstep__fakty strong {
+  display: block;
+  color: var(--akcent-tekst);
+  font-family: var(--serif);
+  font-size: 1.5em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* =========================================================================
+   METODY NAUCZANIA — dalej stałe zdjęcie (przyciemniane), jasny
+   nagłówek z „4×”, pod nim dwa rozłączne bloki metod
+   ========================================================================= */
+
+.metody {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+  padding: clamp(2rem, 4vw, 5rem) var(--pad) 16vh;
+  /* Przyciemnienie narasta od góry sekcji, więc nie ma szwu ze wstępem */
+  background:
+    linear-gradient(rgb(20 27 41 / 0), var(--przyciemnienie) 10rem),
+    var(--rynek);
+}
+
+/* Nagłówek wprost na zdjęciu: tytuł i zdanie z „4×”, jasne, z miękkim
+   cieniem dla czytelności */
+.metody__glowa {
+  margin-bottom: clamp(0.5rem, 1vw, 1.5rem);
+  color: var(--jasny);
+  text-align: center;
+  text-shadow: var(--cien);
+}
+
+.metody__liczba {
+  margin-top: clamp(0.75rem, 1.2vw, 1.5rem);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.6vw, 2rem);
+}
+
+.metody__liczba strong {
+  color: var(--roz-jasny);
+  font-size: 1.5em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Dwie metody na osobnych blokach w dwóch odcieniach */
+.metody__lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+  width: min(100%, 72rem);
+}
+
+.metoda {
+  padding: clamp(2.25rem, 3vw, 3.5rem) clamp(2rem, 3.5vw, 4rem);
+  background: var(--papier);
+}
+
+.metoda + .metoda {
+  background: var(--krem-ciemny);
+}
+
+.metoda__nazwa {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.2vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.metoda__ang {
+  margin-top: 0.3rem;
+  color: var(--akcent-tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+  font-style: italic;
+}
+
+.metoda__opis {
+  max-width: 40ch;
+  margin-top: clamp(1.25rem, 1.75vw, 2rem);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+  line-height: 1.55;
+}
+
+.metoda__punkty {
+  margin-top: clamp(1rem, 1.5vw, 1.75rem);
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+.metoda__punkty li {
+  max-width: 44ch;
+  padding: 0.35rem 0;
+}
+
+/* =========================================================================
+   DLACZEGO WARTO i NASI LEKTORZY — zdjęcie dalej, przyciemnione;
+   wyśrodkowany jasny nagłówek, pod nim rząd czterech bloków
+   ========================================================================= */
+
+/* Tło, nagłówek i rząd czterech bloków — wspólne z lektorami */
+.atuty,
+.lektorzy {
+  padding: clamp(5.5rem, 8vw, 10rem) var(--pad);
+  background:
+    linear-gradient(var(--przyciemnienie), var(--przyciemnienie)),
+    var(--rynek);
+}
+
+.atuty .tytul,
+.lektorzy__glowa {
+  margin-bottom: clamp(3rem, 4.5vw, 5.5rem);
+  text-align: center;
+  text-shadow: var(--cien);
+}
+
+.atuty__lista,
+.lektorzy__lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 2.25rem);
+  max-width: 84rem;
+  margin: 0 auto;
+}
+
+.atut {
+  padding: clamp(1.75rem, 2.5vw, 2.75rem) clamp(1.5rem, 2.25vw, 2.5rem);
+  background: rgb(20 27 41 / 0.82);
+}
+
+.atut__nazwa {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.75vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.atut__opis {
+  display: block;
+  margin-top: 1rem;
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+  line-height: 1.55;
+}
+
+/* Lektorzy: na razie jasne pole „wkrótce”; style kart gotowe na dane */
+.lektorzy .lead {
+  margin: clamp(1rem, 1.5vw, 1.75rem) auto 0;
+  color: var(--jasny);
+}
+
+/* Na razie: jedno jasne pole z informacją, że lektorzy pojawią się wkrótce */
+.lektorzy__wkrotce {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 3vw, 3.5rem) clamp(2rem, 3.5vw, 4rem);
+  background: var(--papier);
+  color: var(--granat);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Później: lista .lektorzy__lista (jak bloki wyżej), każda osoba na
+   jasnym bloku */
+.lektor {
+  --tekst: var(--granat);
+  --tekst-2: rgb(27 36 53 / 0.7);
+  --akcent-tekst: var(--roz-ciemny);
+
+  background: var(--papier);
+  color: var(--tekst);
+}
+
+.lektor__foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--krem-ciemny);
+  color: var(--tekst-2);
+  font-size: 0.9rem;
+}
+
+.lektor__tekst {
+  padding: clamp(1.5rem, 2vw, 2.25rem);
+}
+
+.lektor__imie {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1.6vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.lektor__jezyk {
+  margin-top: 0.25rem;
+  color: var(--akcent-tekst);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.lektor__opis {
+  margin-top: 0.75rem;
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+  line-height: 1.55;
+}

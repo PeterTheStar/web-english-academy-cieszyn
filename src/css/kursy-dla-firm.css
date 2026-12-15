@@ -1,0 +1,277 @@
+/* Kursy dla firm — style sekcji tej strony. Fonty, kolory, nagłówek
+   i stopka są w css/wspolne.css (dołączany wcześniej). */
+
+.tytul {
+  text-wrap: balance;
+}
+
+/* =========================================================================
+   WSTĘP — zdjęcie na całą szerokość pod pasem menu, tekst na
+   przyciemnieniu z lewej; fakty na jasnej kartce przesuniętej w prawo,
+   która zachodzi z dołu zdjęcia na krem
+   ========================================================================= */
+
+.wstep {
+  --wystaje: clamp(2rem, 3.5vw, 4rem);
+
+  background: var(--krem);
+}
+
+.wstep__uklad {
+  display: grid;
+  padding-bottom: var(--wystaje);
+}
+
+.wstep__foto,
+.wstep__tekst {
+  grid-area: 1 / 1;
+}
+
+/* Wysokość sekcji wyznacza tekst, nie zdjęcie */
+.wstep__foto {
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+.wstep__tekst {
+  --tekst: var(--jasny);
+  --tekst-2: rgb(244 241 236 / 0.85);
+  --akcent-tekst: var(--roz-jasny);
+
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-height: clamp(26rem, 32vw, 40rem);
+  padding: clamp(2.75rem, 4vw, 4.75rem) 0 0 var(--pad);
+  background:
+    linear-gradient(to top, rgb(20 27 41 / 0.85), transparent 35%),
+    linear-gradient(to right, rgb(20 27 41 / 0.85), rgb(20 27 41 / 0.5) 45%, transparent 75%);
+  color: var(--tekst);
+}
+
+.wstep__tytul {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 5.2vw, 7rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.wstep__lead {
+  max-width: 38ch;
+  margin-top: clamp(1rem, 1.5vw, 1.75rem);
+  color: var(--tekst-2);
+  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  line-height: 1.6;
+}
+
+.wstep__odnosniki {
+  display: flex;
+  gap: clamp(2rem, 3vw, 3.5rem);
+  margin: clamp(1.5rem, 2.2vw, 2.5rem) 0 clamp(2rem, 2.8vw, 3rem);
+}
+
+/* Kartka z faktami: wychodzi poniżej zdjęcia o --wystaje */
+.wstep__blok {
+  --tekst-2: rgb(27 36 53 / 0.7);
+
+  width: 72%;
+  margin: auto var(--pad) calc(-1 * var(--wystaje)) auto;
+  padding: clamp(1.25rem, 1.8vw, 2rem) clamp(1.75rem, 2.5vw, 3rem);
+  background: var(--papier);
+}
+
+.wstep__fakty {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.2vw, 2.5rem);
+}
+
+.wstep__fakty li {
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+.wstep__fakty strong {
+  display: block;
+  color: var(--roz-ciemny);
+  font-family: var(--serif);
+  font-size: 1.5em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* =========================================================================
+   RODZAJE KURSÓW — „Pół na pół”: granatowy blok z tytułem od lewej
+   krawędzi, obok rodzaje 2×2 rozdzielone krzyżem cienkich linii
+   ========================================================================= */
+
+.rodzaje {
+  /* Dół większy: wchodzi na niego jasny blok z sekcji 3 */
+  padding-block: clamp(5.5rem, 8vw, 10rem) clamp(8.5rem, 12.5vw, 15.5rem);
+  background: var(--krem);
+}
+
+.rodzaje__uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+}
+
+/* Granatowy blok (.ciemne) z tytułem i opisem, od lewej krawędzi */
+.rodzaje__glowa {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  padding: clamp(3rem, 4.5vw, 5.5rem) clamp(2rem, 4vw, 5rem) clamp(3rem, 4.5vw, 5.5rem) var(--pad);
+}
+
+/* Rodzaje 2×2, krzyż cienkich linii */
+.rodzaje__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  padding-inline: clamp(2rem, 4vw, 5rem) var(--pad);
+}
+
+.rodzaje__lista li {
+  padding: clamp(1.5rem, 2.2vw, 2.5rem);
+}
+
+.rodzaje__lista li:nth-child(odd) {
+  border-right: 1px solid var(--linia);
+}
+
+.rodzaje__lista li:nth-child(-n+2) {
+  border-bottom: 1px solid var(--linia);
+}
+
+.rodzaje .nazwa {
+  margin-bottom: clamp(0.5rem, 0.8vw, 1rem);
+}
+
+.rodzaje__lista p {
+  font-size: clamp(1.05rem, 1.2vw, 1.45rem);
+  line-height: 1.55;
+}
+
+/* =========================================================================
+   DLACZEGO MY — granat; tytuł i trzy powody w wierszach, obok jasny blok
+   z bezpłatną ofertą, który wychodzi w górę na krem sekcji 2
+   ========================================================================= */
+
+.atuty {
+  --gora: clamp(5.5rem, 8vw, 10rem);
+  --wychodzi: clamp(3rem, 4.5vw, 5.5rem);
+
+  padding: var(--gora) var(--pad) clamp(5.5rem, 8vw, 10rem);
+}
+
+.atuty__uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(3rem, 6vw, 8rem);
+}
+
+/* Trzy powody: nazwa | dopisek, wiersze rozdzielone cienką linią */
+.atuty__wiersze {
+  margin-top: clamp(2rem, 3vw, 3.5rem);
+}
+
+.atuty__wiersze li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2rem;
+  padding-block: clamp(1rem, 1.4vw, 1.5rem);
+  border-top: 1px solid var(--linia);
+}
+
+.atuty__wiersze p {
+  color: var(--tekst-2);
+  font-size: clamp(1rem, 1.1vw, 1.35rem);
+}
+
+/* Jasny blok: wychodzi ponad sekcję o --wychodzi, do prawej krawędzi */
+.atuty__blok {
+  --tekst: var(--granat);
+  --tekst-2: rgb(27 36 53 / 0.7);
+  --akcent-tekst: var(--roz-ciemny);
+
+  margin: calc(-1 * (var(--gora) + var(--wychodzi))) calc(-1 * var(--pad)) 0 0;
+  padding: clamp(2rem, 3vw, 3.5rem) var(--pad) clamp(2rem, 3vw, 3.5rem) clamp(2rem, 3vw, 3.5rem);
+  background: var(--papier);
+  color: var(--tekst);
+}
+
+.atuty__blok-tytul {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.atuty__blok p:not(.atuty__blok-tytul) {
+  margin-block: clamp(0.75rem, 1vw, 1.25rem) clamp(1.5rem, 2.2vw, 2.5rem);
+  color: var(--tekst-2);
+  font-size: clamp(1rem, 1.1vw, 1.35rem);
+}
+
+/* =========================================================================
+   JAK ZACZĄĆ — krem; tytuł i zdanie po lewej, po prawej jasne pole:
+   telefon | różowa pionowa kreska | e-mail i odnośnik
+   ========================================================================= */
+
+.zacznij {
+  padding: clamp(5.5rem, 8vw, 10rem) var(--pad);
+  background: var(--krem);
+}
+
+.zacznij__uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(3rem, 6vw, 8rem);
+}
+
+.zacznij .tytul em {
+  color: var(--akcent-tekst);
+}
+
+.zacznij .lead {
+  margin-top: clamp(1rem, 1.5vw, 1.75rem);
+}
+
+/* Jasne pole z kontaktem */
+.zacznij__kontakt {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 3vw, 3.5rem);
+  padding: clamp(2rem, 3vw, 3.5rem);
+  background: var(--papier);
+}
+
+.zacznij__tel {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.2vw, 4.2rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.zacznij__wiersz {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: clamp(0.75rem, 1vw, 1.25rem);
+  padding-left: clamp(2rem, 3vw, 3.5rem);
+  border-left: 1px solid var(--roz);
+}
+
+.zacznij__mail {
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+}

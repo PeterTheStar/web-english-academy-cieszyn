@@ -1,0 +1,386 @@
+/* English Academy Cieszyn — style wspólne dla wszystkich stron: fonty,
+   reset, kolory, elementy wspólne, nagłówek z menu i stopka. Po nim każda
+   strona dołącza swój plik z sekcjami (np. css/cennik.css). */
+
+/* =========================================================================
+   FONTY — Lora (nagłówki), Nunito (tekst); latin + latin-ext
+   ========================================================================= */
+
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-ext.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* =========================================================================
+   RESET
+   ========================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Powyżej 1920 px baza rośnie płynnie, do 20 px przy 2560 px */
+@media (min-width: 1921px) {
+  html {
+    font-size: min(calc(100% + (100vw - 1920px) / 160), 125%);
+  }
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Tekst tylko dla czytników ekranu */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   KOLORY I ELEMENTY WSPÓLNE
+   ========================================================================= */
+
+:root {
+  --granat: #1b2435;
+  --granat-gleboki: #141b29;
+  --krem: #f1ece4;
+  --jasny: #f4f1ec;
+  --roz: #e8b7b5;
+  --roz-jasny: #f2cbc9;
+  --roz-ciemny: #9c4b48;
+  --krem-ciemny: #e6ddd0;
+  --papier: #fbf9f5; /* jasne pola na kremie i granacie */
+
+  --serif: "Lora", Georgia, serif;
+  --sans: "Nunito", system-ui, sans-serif;
+  --pad: clamp(2rem, 4.5vw, 6rem);
+  --pole-pad: clamp(2.5rem, 4vw, 4.5rem);
+  --zakladka: clamp(6rem, 10vw, 12rem);
+
+  /* Sekcje jasne (domyślnie) */
+  --tekst: var(--granat);
+  --tekst-2: rgb(27 36 53 / 0.7);
+  --linia: rgb(27 36 53 / 0.15);
+  --akcent-tekst: var(--roz-ciemny);
+}
+
+/* Sekcje i bloki ciemne */
+.ciemne {
+  --tekst: var(--jasny);
+  --tekst-2: rgb(244 241 236 / 0.75);
+  --linia: rgb(244 241 236 / 0.18);
+  --akcent-tekst: var(--roz-jasny);
+
+  background: var(--granat);
+  color: var(--tekst);
+}
+
+body {
+  background: var(--granat);
+  color: var(--tekst);
+  font-family: var(--sans);
+}
+
+a:hover {
+  color: var(--akcent-tekst);
+}
+
+/* Nagłówek sekcji */
+.tytul {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 3.4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+/* Głowa sekcji: tytuł po lewej, opis po prawej */
+.glowa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: clamp(3rem, 4.5vw, 5.5rem);
+}
+
+/* Opis pod tytułem lub obok niego */
+.lead {
+  max-width: 34ch;
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+  line-height: 1.6;
+}
+
+/* Nazwa punktu: różowa kursywa */
+.nazwa {
+  color: var(--akcent-tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1.6vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Odnośnik pod różową kreską */
+.odnosnik {
+  display: inline-block;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--roz);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   NAGŁÓWEK STRONY — logo, menu, Facebook
+   ========================================================================= */
+
+.naglowek {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 4rem);
+  padding: clamp(1.1rem, 1.6vw, 1.85rem) var(--pad);
+}
+
+.naglowek a:hover {
+  color: var(--tekst);
+}
+
+.naglowek__marka {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-right: auto;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.4vw, 1.65rem);
+  font-weight: 500;
+}
+
+.naglowek__marka img {
+  width: clamp(2.6rem, 3vw, 3.3rem);
+  height: auto;
+  border-radius: 50%;
+}
+
+.naglowek__menu {
+  display: flex;
+  gap: clamp(1.5rem, 2.6vw, 3.25rem);
+  font-size: clamp(0.95rem, 1vw, 1.15rem);
+  font-weight: 600;
+}
+
+.naglowek__menu a,
+.naglowek__rozwin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.35em 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--tekst-2);
+}
+
+/* Najechana i aktywna pozycja menu (przy kursach: przycisk listy) */
+.naglowek__menu a:hover,
+.naglowek__menu a[aria-current="page"],
+.naglowek__kursy:hover .naglowek__rozwin,
+.naglowek__kursy:has([aria-current="page"]) .naglowek__rozwin {
+  color: var(--tekst);
+  border-color: var(--roz);
+}
+
+/* Kursy językowe: lista czterech kursów, rozwija się po najechaniu
+   albo kliknięciu (przycisk dostaje fokus) */
+.naglowek__kursy {
+  position: relative;
+}
+
+.naglowek__rozwin {
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.naglowek__lista {
+  position: absolute;
+  top: 100%;
+  left: -1.25rem;
+  z-index: 10;
+  display: none;
+  padding: 0.4rem 0;
+  background: rgb(20 27 41 / 0.82); /* prześwituje jak bloki „Dlaczego warto” w o-nas */
+  white-space: nowrap;
+}
+
+.naglowek__kursy:hover .naglowek__lista,
+.naglowek__kursy:focus-within .naglowek__lista {
+  display: block;
+}
+
+.naglowek__lista a {
+  display: block;
+  padding: 0.45em 1.25rem;
+  border: 0;
+}
+
+.naglowek__lista a:hover,
+.naglowek__lista a[aria-current="page"] {
+  background: rgb(244 241 236 / 0.08);
+}
+
+.naglowek__strzalka {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.naglowek__fb {
+  color: var(--tekst-2);
+}
+
+.naglowek__fb svg {
+  width: clamp(1.2rem, 1.3vw, 1.5rem);
+  height: auto;
+  fill: currentColor;
+}
+
+
+/* =========================================================================
+   STOPKA — trzy kolumny i logo, na dole prawa
+   ========================================================================= */
+
+.stopka {
+  padding: clamp(1.75rem, 2.2vw, 2.75rem) var(--pad) clamp(1rem, 1.2vw, 1.4rem);
+  border-top: 1px solid var(--roz);
+  background: var(--granat-gleboki);
+  font-size: clamp(0.9rem, 0.95vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.stopka__gora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 8rem);
+}
+
+.stopka__kolumny {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: clamp(2.5rem, 5vw, 6.5rem);
+  color: var(--tekst-2);
+}
+
+.stopka__kolumny a {
+  color: var(--tekst);
+}
+
+.stopka__kolumny a:hover {
+  color: var(--akcent-tekst);
+}
+
+.stopka__h {
+  margin-bottom: 0.3rem;
+  color: var(--akcent-tekst);
+  font-family: var(--serif);
+  font-size: clamp(0.98rem, 1.05vw, 1.25rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.stopka__marka {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1.1vw, 1.3rem);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.7vw, 2.15rem);
+  line-height: 1.05;
+}
+
+.stopka__marka img {
+  width: clamp(3.5rem, 4.2vw, 5.25rem);
+  height: auto;
+  border-radius: 50%;
+}
+
+.stopka__dol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 3rem;
+  margin-top: clamp(1.25rem, 1.6vw, 1.75rem);
+  padding-top: clamp(0.6rem, 0.8vw, 0.9rem);
+  border-top: 1px solid var(--linia);
+  color: var(--tekst-2);
+  font-size: clamp(0.8rem, 0.85vw, 1rem);
+}
+
+.stopka__dol a {
+  border-bottom: 1px solid var(--linia);
+}

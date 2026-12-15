@@ -1,0 +1,239 @@
+/* Kontakt — style sekcji tej strony. Fonty, kolory, nagłówek
+   i stopka są w css/wspolne.css (dołączany wcześniej). */
+
+/* Mała etykieta nad wartością lub obok niej */
+.etykieta {
+  color: var(--tekst-2);
+  font-family: var(--sans);
+  font-size: clamp(0.85rem, 0.9vw, 1rem);
+}
+
+/* =========================================================================
+   WSTĘP — tekst na kremie, obok jasne pole wiszące na pasie menu:
+   duży telefon podkreślony różem, pod nim dane w wierszach etykieta | wartość
+   ========================================================================= */
+
+.wstep {
+  --zakladka: clamp(3rem, 5vw, 5.5rem);
+
+  padding-bottom: clamp(3rem, 4.5vw, 5rem);
+  background: var(--krem);
+}
+
+.wstep__pasek {
+  padding-bottom: var(--zakladka);
+}
+
+.wstep__uklad {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 48rem);
+  gap: 3rem clamp(4rem, 8vw, 10rem);
+  margin-top: calc(-1 * var(--zakladka));
+  padding: 0 var(--pad);
+}
+
+.wstep__tekst {
+  padding-top: calc(var(--zakladka) + 2.5rem);
+}
+
+.wstep__tytul {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 4vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.wstep__lead {
+  max-width: 30ch;
+  margin: clamp(1rem, 1.5vw, 1.5rem) 0 clamp(1.75rem, 2.5vw, 2.5rem);
+  color: var(--tekst-2);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
+  line-height: 1.6;
+}
+
+/* Pole z danymi */
+.wstep__dane {
+  padding: clamp(2rem, 2.75vw, 3rem) var(--pole-pad);
+  background: var(--papier);
+}
+
+.wstep__dane li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.45vw, 1.75rem);
+  line-height: 1.35;
+}
+
+/* Duży telefon bez etykiety, podkreślony różem */
+.wstep__dane .wstep__telefon {
+  display: block;
+  margin-bottom: 1.25rem;
+  padding: 0 0 0.25em;
+  border-bottom: 1px solid var(--roz);
+  font-size: clamp(2.6rem, 4vw, 5.2rem);
+  line-height: 1;
+}
+
+/* =========================================================================
+   GODZINY I DOJAZD — zdjęcie do lewej krawędzi, obok godziny biura
+   pod różową kreską i opis dojazdu z odnośnikiem do Map Google
+   ========================================================================= */
+
+.godziny {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3rem, 6vw, 8rem);
+  padding: clamp(4rem, 6vw, 7rem) var(--pad) clamp(4rem, 6vw, 7rem) 0;
+  background: var(--krem);
+}
+
+.godziny img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.godziny__czas {
+  margin: clamp(2rem, 3vw, 3rem) 0;
+  padding-bottom: clamp(1.5rem, 2vw, 2rem);
+  border-bottom: 1px solid var(--roz);
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.2vw, 4rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.godziny__czas .etykieta {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.godziny__dojazd p {
+  max-width: 36ch;
+  margin-bottom: clamp(1.25rem, 2vw, 2rem);
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+  line-height: 1.6;
+}
+
+/* =========================================================================
+   ZAPIS — formularz w jasnym polu, granatowy blok z obietnicą
+   szybkiej odpowiedzi nachodzi na jego prawy róg
+   ========================================================================= */
+
+.zapis {
+  position: relative;
+  padding: clamp(5rem, 8vw, 9rem) var(--pad);
+  background: var(--krem);
+}
+
+/* Wyróżnienie w tytule różem, jak w „Jak zacząć” */
+.zapis .tytul em {
+  color: var(--akcent-tekst);
+}
+
+.zapis__pole {
+  margin-right: clamp(10rem, 22vw, 30rem);
+  padding: var(--pole-pad);
+  background: var(--papier);
+}
+
+/* Pola: mały podpis, pod nim wpis na cienkiej linii */
+.zapis__formularz {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 2.5vw, 2.5rem) clamp(2rem, 3vw, 3.5rem);
+  margin-top: clamp(2rem, 3vw, 3rem);
+  padding-top: clamp(2rem, 3vw, 3rem);
+  border-top: 1px solid var(--roz);
+}
+
+.zapis label {
+  color: var(--tekst-2);
+  font-size: 0.95rem;
+}
+
+.zapis :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  padding: 0.5em 0;
+  border: 0;
+  border-bottom: 1px solid var(--linia);
+  border-radius: 0;
+  background: none;
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+}
+
+/* Lista języków: własna strzałka zamiast systemowej */
+.zapis select {
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239c4b48' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center / 1em;
+  cursor: pointer;
+}
+
+.zapis :is(input, select):focus {
+  border-bottom-color: var(--roz-ciemny);
+  outline: none;
+}
+
+.zapis input[type="checkbox"] {
+  margin-right: 0.5em;
+  accent-color: var(--roz-ciemny);
+}
+
+.zapis__zgoda {
+  display: flex;
+  align-items: baseline;
+  grid-column: 1 / -1;
+  max-width: 44rem;
+  line-height: 1.6;
+}
+
+.zapis__zgoda a {
+  border-bottom: 1px solid var(--roz);
+}
+
+/* Przycisk wygląda jak odnośnik */
+.zapis__wyslij {
+  justify-self: start;
+  padding: 0 0 0.3em;
+  border: 0;
+  border-bottom: 1px solid var(--roz);
+  background: none;
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+  cursor: pointer;
+}
+
+/* Granatowy blok na prawym rogu pola: większy tekst szeryfem,
+   pod nim drobniejszy dopisek */
+.zapis__blok {
+  position: absolute;
+  top: clamp(8rem, 13vw, 16rem);
+  right: 0;
+  width: clamp(18rem, 30vw, 34rem);
+  padding: var(--pole-pad) var(--pad) var(--pole-pad) clamp(2rem, 3vw, 3.5rem);
+  color: var(--tekst-2);
+  line-height: 1.7;
+}
+
+.zapis__duzy {
+  margin-bottom: 1.25rem;
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.7vw, 2rem);
+  line-height: 1.3;
+}
+
+.zapis__blok a {
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+}

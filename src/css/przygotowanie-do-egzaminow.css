@@ -1,0 +1,274 @@
+/* Przygotowanie do egzaminów — style sekcji tej strony. Fonty, kolory, nagłówek
+   i stopka są w css/wspolne.css (dołączany wcześniej). */
+
+/* =========================================================================
+   WSTĘP — zdjęcie po lewej zachodzi na granatowy pas z menu; tekst na
+   kremie; granatowy blok faktów sięga w lewo nad róg zdjęcia
+   ========================================================================= */
+
+.wstep {
+  --odstep: clamp(3rem, 6vw, 8rem);
+  --zachodzi: calc(var(--odstep) + clamp(4rem, 8vw, 10rem));
+
+  background: var(--krem);
+}
+
+.wstep__pasek {
+  padding-bottom: var(--zakladka);
+}
+
+.wstep__uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--odstep);
+  padding-bottom: clamp(4rem, 6vw, 7rem);
+}
+
+.wstep__foto {
+  width: 100%;
+  height: calc(100% + var(--zakladka));
+  margin-top: calc(-1 * var(--zakladka));
+  object-fit: cover;
+}
+
+.wstep__tekst {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-top: clamp(3rem, 4.5vw, 5.5rem);
+}
+
+/* Wszystko poza blokiem trzyma odstęp od prawej krawędzi */
+.wstep__tekst > :not(.wstep__blok) {
+  margin-right: var(--pad);
+}
+
+.wstep__tytul {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 5.2vw, 7rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.wstep__lead {
+  max-width: 38ch;
+  margin-top: clamp(1.25rem, 2vw, 2.25rem);
+  color: var(--tekst-2);
+  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  line-height: 1.6;
+}
+
+.wstep__odnosniki {
+  display: flex;
+  gap: clamp(2rem, 3vw, 3.5rem);
+  margin: clamp(2rem, 3vw, 3.25rem) 0 clamp(2.5rem, 3.5vw, 4rem);
+}
+
+/* Blok faktów: na dole kolumny, wystaje poniżej zdjęcia, dosunięty
+   do prawej krawędzi */
+.wstep__blok {
+  position: relative;
+  align-self: stretch;
+  margin: auto 0 calc(-1 * clamp(2.5rem, 4vw, 5rem)) calc(-1 * var(--zachodzi));
+  padding: clamp(2rem, 2.8vw, 3.25rem) var(--pad) clamp(2rem, 2.8vw, 3.25rem) var(--zachodzi);
+}
+
+.wstep__fakty {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: clamp(1.5rem, 2.2vw, 2.5rem) clamp(3rem, 5vw, 6rem);
+}
+
+.wstep__fakty li {
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+.wstep__fakty strong {
+  display: block;
+  color: var(--roz);
+  font-family: var(--serif);
+  font-size: 1.75em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* =========================================================================
+   RODZAJE — „Do czego przygotowujemy”: głowa w lewej kolumnie, trzy jasne
+   pola po prawej (środkowe niżej), dolne części na pasie z testem poziomu
+   ========================================================================= */
+
+.rodzaje {
+  --schodek: clamp(2.5rem, 4vw, 4.5rem);
+  --na-pas: clamp(4rem, 6vw, 7rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.8fr);
+  column-gap: clamp(2rem, 3vw, 4rem);
+  padding-top: clamp(4rem, 6vw, 7rem);
+  background: var(--krem);
+}
+
+.rodzaje .glowa {
+  display: grid;
+  align-content: start;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  margin: 0 0 0 var(--pad);
+}
+
+/* Pola nad pasem (position), środkowe o stopień niżej */
+.rodzaje__lista {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+  margin-right: var(--pad);
+  padding-bottom: var(--schodek);
+}
+
+.rodzaje__lista > li {
+  display: grid;
+  align-content: start;
+  gap: clamp(0.75rem, 1vw, 1.25rem);
+  padding: clamp(1.5rem, 2vw, 2.25rem) clamp(1.75rem, 2.5vw, 3rem);
+  background: var(--papier);
+}
+
+.rodzaje__lista > li:nth-child(2) {
+  transform: translateY(var(--schodek));
+}
+
+.rodzaje__lista p {
+  font-size: clamp(1.05rem, 1.2vw, 1.45rem);
+  line-height: 1.55;
+}
+
+/* Fakty: drobny tekst w jednym wierszu pod cienką linią */
+.rodzaje__fakty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 1.5em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--linia);
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+/* Pas zaczyna się w połowie dolnych pól, tekst na środku */
+.rodzaje__pas {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+  margin: calc(-1 * var(--na-pas)) 0 0;
+  padding: calc(var(--na-pas) + clamp(1.25rem, 1.75vw, 2rem)) var(--pad) clamp(2.5rem, 3.5vw, 4rem);
+  background: var(--krem-ciemny);
+}
+
+.rodzaje__pas p {
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+}
+
+/* =========================================================================
+   W CENIE KURSU — granat; pięć kremowych kafli w zygzak, jak karteczki:
+   gruby różowy pasek u góry, pod nim nazwa i dopisek
+   ========================================================================= */
+
+.cena {
+  padding: clamp(3.5rem, 5.5vw, 7rem) var(--pad);
+}
+
+.cena .glowa {
+  justify-content: start;
+  align-items: baseline;
+  gap: clamp(2rem, 4vw, 5rem);
+  margin-bottom: clamp(2.5rem, 3.5vw, 4rem);
+}
+
+/* Kafle jasne w ciemnej sekcji: wracają do jasnych kolorów tekstu */
+.cena__lista {
+  --tekst-2: rgb(27 36 53 / 0.7);
+  --schodek: clamp(2rem, 3vw, 3.5rem);
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1rem, 1.5vw, 1.75rem);
+  padding-bottom: var(--schodek);
+}
+
+.cena__lista li {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-height: clamp(10rem, 12vw, 14rem);
+  padding: clamp(1.25rem, 1.75vw, 2rem);
+  border-top: 6px solid var(--roz);
+  background: var(--krem);
+}
+
+.cena__lista li:nth-child(even) {
+  transform: translateY(var(--schodek));
+}
+
+.cena .nazwa {
+  color: var(--granat);
+  font-style: normal;
+  line-height: 1.15;
+}
+
+.cena__lista p {
+  color: var(--tekst-2);
+  font-size: clamp(1rem, 1.1vw, 1.35rem);
+}
+
+/* =========================================================================
+   JAK ZACZĄĆ — niska sekcja na kremie; na środku granatowy prostokąt
+   z kontaktem i obok tytuł
+   ========================================================================= */
+
+.zacznij {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 4.5vw, 8rem);
+  padding: clamp(2rem, 3vw, 3.5rem) var(--pad);
+  background: var(--krem);
+}
+
+.zacznij .tytul {
+  flex: none;
+}
+
+.zacznij .tytul em {
+  display: block;
+  color: var(--akcent-tekst);
+}
+
+.zacznij__kontakt {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 1.4vw, 1.5rem);
+  padding: clamp(1.5rem, 2.2vw, 2.5rem) clamp(2rem, 3.5vw, 4.5rem);
+}
+
+.zacznij__tel {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.2vw, 4.2rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.zacznij__wiersz {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+}
+
+.zacznij__mail {
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+}

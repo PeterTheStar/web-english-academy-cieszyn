@@ -1,0 +1,283 @@
+/* Cennik — style sekcji tej strony. Fonty, kolory, nagłówek
+   i stopka są w css/wspolne.css (dołączany wcześniej). */
+
+/* Nazwa w polu lub bloku (grupy cen, płatność za dłuższy okres):
+   prosta, granatowa, większa niż wspólna */
+.nazwa {
+  color: inherit;
+  font-size: clamp(1.5rem, 1.9vw, 2.3rem);
+  font-style: normal;
+  line-height: 1.2;
+}
+
+/* =========================================================================
+   WSTĘP — tytuł i odnośniki na kremie, obok jasne pole z cenami „od”
+   wiszące na pasie menu; pierwsza cena duża nad różową kreską
+   ========================================================================= */
+
+.wstep {
+  --zakladka: clamp(1.5rem, 2.25vw, 2.5rem);
+
+  padding-bottom: clamp(2.25rem, 3.25vw, 3.5rem);
+  background: var(--krem);
+}
+
+/* Odstęp między menu a polem + część pasa, na której pole wisi */
+.wstep__pasek {
+  padding-bottom: calc(var(--zakladka) + clamp(3.5rem, 5.5vw, 6.5rem));
+}
+
+.wstep__uklad {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 40rem);
+  gap: 1.5rem clamp(4rem, 8vw, 10rem);
+  margin-top: calc(-1 * var(--zakladka));
+  padding: 0 var(--pad);
+}
+
+.wstep__tytul {
+  padding-top: calc(var(--zakladka) + 1.75rem);
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 4vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.wstep__odnosniki {
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+/* Pole z cenami: pierwsza duża nad różową kreską, dwie pod nią */
+.wstep__ceny {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+  padding: clamp(1.25rem, 1.75vw, 2rem) var(--pole-pad);
+  background: var(--papier);
+}
+
+.wstep__ceny li {
+  color: var(--tekst-2);
+  font-size: clamp(0.9rem, 0.95vw, 1.1rem);
+}
+
+.wstep__ceny strong {
+  display: block;
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 2.4vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.wstep__ceny small {
+  margin-right: 0.25em;
+  color: var(--tekst-2);
+  font-family: var(--sans);
+  font-size: 0.45em;
+}
+
+.wstep__ceny li:first-child {
+  grid-column: 1 / -1;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--roz);
+}
+
+.wstep__ceny li:first-child strong {
+  font-size: clamp(2.8rem, 4vw, 4.8rem);
+  line-height: 1;
+}
+
+/* =========================================================================
+   CENY — trzy jasne pola: grupy dziecięce, lekcje indywidualne, dorośli
+   środkowe niżej, wszystkie tej samej wysokości
+   ========================================================================= */
+
+.ceny {
+  --schodek: clamp(2rem, 4vw, 5rem);
+
+  padding: clamp(3rem, 5vw, 6rem) var(--pad) clamp(4rem, 7vw, 8rem);
+  background: var(--krem);
+}
+
+.ceny__tytul {
+  margin-bottom: clamp(2rem, 3.5vw, 4rem);
+}
+
+.ceny__grupy {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+}
+
+.ceny__grupa {
+  padding: clamp(1.75rem, 2.5vw, 2.75rem) var(--pole-pad);
+  background: var(--papier);
+}
+
+/* Środkowe niżej, ale tej samej wysokości co skrajne */
+.ceny__grupa:nth-child(2) {
+  margin: var(--schodek) 0 calc(-1 * var(--schodek));
+}
+
+.ceny__uwaga {
+  margin-top: 0.35rem;
+  color: var(--tekst-2);
+  font-size: clamp(0.9rem, 0.95vw, 1.1rem);
+}
+
+.ceny__lista {
+  margin-top: 1.25rem;
+}
+
+.ceny__lista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--linia);
+}
+
+.ceny__lista b {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.4vw, 1.7rem);
+  font-weight: 400;
+}
+
+/* =========================================================================
+   RABATY — granat: wielkie różowe 5% | sytuacje i przykład |
+   płatność za dłuższy okres na kremowym polu
+   ========================================================================= */
+
+.rabaty {
+  padding: clamp(4rem, 7vw, 8rem) var(--pad);
+}
+
+.rabaty__uklad {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 28rem);
+  gap: 0 clamp(3rem, 5vw, 6rem);
+  align-items: start;
+}
+
+.rabaty__tytul {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(2rem, 3.5vw, 4rem);
+}
+
+.rabaty__ile {
+  color: var(--roz);
+  font-family: var(--serif);
+  font-size: clamp(6rem, 10vw, 12rem);
+  font-style: italic;
+  line-height: 0.85;
+}
+
+.rabaty__wstep,
+.rabaty__przyklad,
+.rabaty__okres p {
+  color: var(--tekst-2);
+  font-size: clamp(1rem, 1.15vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.rabaty__lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+.rabaty__lista li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--linia);
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.35vw, 1.6rem);
+}
+
+.rabaty__przyklad {
+  margin-top: 1.5rem;
+}
+
+.rabaty__przyklad strong {
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.rabaty__okres {
+  --tekst: var(--granat);
+  --tekst-2: rgb(27 36 53 / 0.7);
+
+  padding: clamp(1.75rem, 2.5vw, 2.75rem) var(--pole-pad);
+  background: var(--krem);
+  color: var(--tekst);
+}
+
+.rabaty__okres p {
+  max-width: 40ch;
+  margin-top: 0.75rem;
+}
+
+/* =========================================================================
+   PŁATNOŚCI — tytuł i zdanie | jasne pole z numerem konta i danymi
+   ========================================================================= */
+
+.platnosci {
+  padding: clamp(4rem, 6vw, 7rem) var(--pad);
+  background: var(--krem);
+}
+
+.platnosci__uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 56rem);
+  gap: 2rem clamp(4rem, 8vw, 10rem);
+  align-items: center;
+}
+
+.platnosci__lead {
+  max-width: 34ch;
+  margin-top: 1rem;
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+  line-height: 1.6;
+}
+
+.platnosci__dane {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 1.75rem 2.5rem;
+  padding: var(--pole-pad);
+  background: var(--papier);
+}
+
+/* Numer konta nad trzema pozostałymi danymi */
+.platnosci__dane div:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.platnosci__dane dt {
+  color: var(--tekst-2);
+  font-size: clamp(0.85rem, 0.9vw, 1rem);
+}
+
+.platnosci__dane dd {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.35vw, 1.6rem);
+  line-height: 1.35;
+}
+
+.platnosci__dane .platnosci__konto {
+  font-size: clamp(2rem, 3vw, 3.6rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}

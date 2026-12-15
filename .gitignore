@@ -1,0 +1,5 @@
+# Archiwum wariantów projektowych (nie trafia na stronę)
+src/lab/
+
+# Ustawienia Claude Code (podgląd, ścieżki lokalne)
+.claude/

@@ -1,0 +1,362 @@
+/* Strona główna — style sekcji tej strony. Fonty, kolory, nagłówek
+   i stopka są w css/wspolne.css (dołączany wcześniej). */
+
+/* =========================================================================
+   HERO — zdjęcie Rynku z przyciemnionym środkiem, pas z faktami u dołu
+   ========================================================================= */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 65% 62% at 50% 46%, rgb(20 27 41 / 0.88) 0%, rgb(20 27 41 / 0.76) 55%, rgb(20 27 41 / 0.4) 100%),
+    linear-gradient(180deg, rgb(20 27 41 / 0.5), transparent 20%),
+    url("../img/kamienica.jpg") center 45% / cover,
+    var(--granat);
+}
+
+.hero__tresc {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 2.5vw, 3rem) var(--pad);
+  text-align: center;
+}
+
+.hero__nazwa {
+  font-family: var(--serif);
+  font-size: clamp(4rem, 7vw, 9.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.hero__haslo {
+  margin-top: clamp(0.75rem, 1.2vw, 1.4rem);
+  color: var(--roz);
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 1.9vw, 2.4rem);
+}
+
+.hero__odnosniki {
+  display: flex;
+  gap: clamp(2.75rem, 4vw, 5rem);
+  margin-top: clamp(2.5rem, 3.5vw, 4.25rem);
+}
+
+.hero__odnosniki .odnosnik {
+  font-size: clamp(1.4rem, 1.75vw, 2.2rem);
+}
+
+.hero__fakty {
+  display: flex;
+  padding: clamp(1.25rem, 1.8vw, 2rem) var(--pad);
+  border-top: 1px solid rgb(232 183 181 / 0.4);
+  background: var(--granat);
+}
+
+.hero__fakty li {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0 clamp(1.5rem, 3vw, 3.5rem);
+  color: var(--tekst-2);
+  font-size: clamp(0.9rem, 0.95vw, 1.1rem);
+  white-space: nowrap;
+}
+
+.hero__fakty li:first-child {
+  padding-left: 0;
+}
+
+.hero__fakty li + li {
+  border-left: 1px solid var(--linia);
+}
+
+.hero__fakty strong {
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.5vw, 1.85rem);
+  font-weight: 500;
+}
+
+/* =========================================================================
+   OFERTA — cztery kursy w dwóch kolumnach, prawa niżej („schodki”)
+   ========================================================================= */
+
+.oferta {
+  padding: clamp(5rem, 8vw, 10rem) var(--pad);
+  background: var(--krem);
+}
+
+.oferta__glowa {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: clamp(3rem, 5vw, 6rem);
+}
+
+.oferta__glowa .tytul {
+  font-size: clamp(2.6rem, 3.8vw, 5rem);
+  line-height: 1.05;
+}
+
+.oferta__lead {
+  max-width: 34ch;
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+  line-height: 1.6;
+}
+
+.oferta__kursy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 7rem);
+}
+
+.oferta__kolumna {
+  display: grid;
+  align-content: start;
+  gap: clamp(4rem, 6vw, 8rem);
+}
+
+.oferta__kolumna + .oferta__kolumna {
+  padding-top: clamp(5rem, 9vw, 12rem);
+}
+
+.kurs__zdjecie {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Jaśniejsze pole opisu zachodzi na dół zdjęcia, przesunięte w prawo */
+.kurs__opis {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  justify-items: start;
+  gap: clamp(0.6rem, 0.9vw, 1rem) clamp(1.5rem, 2.5vw, 3rem);
+  margin: calc(-1 * clamp(3rem, 5vw, 6rem)) clamp(1.25rem, 1.8vw, 2.25rem) 0 clamp(2.5rem, 5vw, 6.5rem);
+  padding: clamp(1.1rem, 1.6vw, 2rem) clamp(1.75rem, 2.6vw, 3.25rem);
+  background: #fbf9f5;
+}
+
+.kurs__nazwa {
+  grid-column: 1 / -1;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 2.3vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.kurs__fakty {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 0.35rem 2.5rem;
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+  white-space: nowrap;
+}
+
+.kurs__opis .odnosnik {
+  align-self: start;
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+}
+
+/* Na węższych ekranach odnośnik schodzi pod fakty */
+@media (max-width: 1599px) {
+  .kurs__opis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kurs__opis .odnosnik {
+    margin-top: 0.25rem;
+  }
+}
+
+/* =========================================================================
+   JAK ZACZĄĆ — zdjęcie Rynku, pod nim granat, kremowe pole przesunięte w prawo
+   ========================================================================= */
+
+.start {
+  padding-bottom: clamp(2rem, 3vw, 4rem);
+  background: var(--granat);
+}
+
+.start__foto {
+  width: 100%;
+  height: clamp(18rem, 26vw, 30rem);
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.start__pole {
+  position: relative;
+  margin: calc(-1 * clamp(9rem, 14vw, 18rem)) calc(var(--pad) + clamp(1rem, 1.8vw, 2.25rem)) 0 calc(var(--pad) + clamp(5rem, 14vw, 18rem));
+  padding: clamp(2.25rem, 3.2vw, 4rem) clamp(2.25rem, 3.5vw, 4.5rem);
+  background: #f6f2ec;
+}
+
+.start__gora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(2rem, 4vw, 5rem);
+  padding-bottom: clamp(1.5rem, 2vw, 2.25rem);
+  border-bottom: 1px solid var(--linia);
+}
+
+.start__gora .tytul {
+  font-size: clamp(2.2rem, 3vw, 3.9rem);
+}
+
+.start__gora .tytul em {
+  display: block;
+  margin-top: 0.12em;
+  color: var(--akcent-tekst);
+}
+
+/* Telefon za różową pionową kreską, pod nim odnośnik */
+.start__kontakt {
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.75rem, 1vw, 1.25rem);
+  padding-left: clamp(2rem, 3vw, 3.5rem);
+  border-left: 1px solid var(--roz);
+}
+
+.start__tel {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3vw, 3.9rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Trzy kroki w rzędzie: różowa kursywa numeru, nazwa szeryfem, dopisek */
+.start__kroki {
+  counter-reset: krok;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 3vw, 4rem);
+  margin-top: clamp(1.5rem, 2vw, 2.25rem);
+}
+
+.start__kroki li {
+  counter-increment: krok;
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.25rem);
+  line-height: 1.45;
+}
+
+.start__kroki li::before,
+.start__kroki b {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.4vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.start__kroki li::before {
+  content: counter(krok) ".";
+  grid-row: span 2;
+  color: var(--akcent-tekst);
+  font-style: italic;
+}
+
+.start__kroki b {
+  color: var(--tekst);
+  font-weight: 400;
+}
+
+/* =========================================================================
+   OPINIE — ocena po lewej, cytaty w dwóch kolumnach, prawa niżej
+   ========================================================================= */
+
+.opinie {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(3rem, 6vw, 8rem);
+  padding: clamp(3.5rem, 5.5vw, 7rem) var(--pad);
+}
+
+.opinie__glowa .tytul {
+  margin-bottom: clamp(1.25rem, 2vw, 2.25rem);
+}
+
+.opinie__liczba {
+  display: block;
+  color: var(--roz);
+  font-family: var(--serif);
+  font-size: clamp(3.8rem, 5.6vw, 7.4rem);
+  font-style: italic;
+  line-height: 1;
+}
+
+.opinie__gwiazdki {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--roz);
+  font-size: clamp(1.1rem, 1.4vw, 1.75rem);
+  letter-spacing: 0.1em;
+}
+
+.opinie__zrodlo {
+  margin: 0.5rem 0 clamp(0.9rem, 1.3vw, 1.5rem);
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.25rem);
+}
+
+.opinie__cytaty {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 3vw, 3.5rem) clamp(4rem, 6vw, 8rem);
+  padding: 0 0 clamp(2rem, 3.5vw, 4.5rem) clamp(2rem, 3vw, 3.5rem);
+}
+
+.opinie__cytaty figure:nth-child(even) {
+  transform: translateY(clamp(2rem, 3.5vw, 4.5rem));
+}
+
+.opinie blockquote {
+  position: relative;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.35vw, 1.65rem);
+  line-height: 1.5;
+}
+
+/* Duży różowy cudzysłów wisi w lewym marginesie */
+.opinie blockquote p::before {
+  content: "“";
+  position: absolute;
+  top: 0;
+  left: -0.65em;
+  color: var(--roz);
+  font-size: 3.2em;
+  line-height: 0.85;
+}
+
+.opinie blockquote p::after {
+  content: "”";
+}
+
+.opinie figcaption {
+  margin-top: clamp(0.6rem, 0.8vw, 1rem);
+  color: var(--akcent-tekst);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
+  font-style: italic;
+}
+
+.opinie figcaption::before {
+  content: "— ";
+}

@@ -1,0 +1,300 @@
+/* Kursy dla dorosłych — style sekcji tej strony. Fonty, kolory, nagłówek
+   i stopka są w css/wspolne.css (dołączany wcześniej). */
+
+/* =========================================================================
+   WSTĘP — zdjęcie po lewej zachodzi na granatowy pas z menu; tekst na
+   kremie; granatowy blok faktów sięga w lewo nad róg zdjęcia
+   ========================================================================= */
+
+.wstep {
+  --odstep: clamp(3rem, 6vw, 8rem);
+  --zachodzi: calc(var(--odstep) + clamp(4rem, 8vw, 10rem));
+
+  background: var(--krem);
+}
+
+.wstep__pasek {
+  padding-bottom: var(--zakladka);
+}
+
+.wstep__uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--odstep);
+  padding-bottom: clamp(4rem, 6vw, 7rem);
+}
+
+.wstep__foto {
+  width: 100%;
+  height: calc(100% + var(--zakladka));
+  margin-top: calc(-1 * var(--zakladka));
+  object-fit: cover;
+}
+
+.wstep__tekst {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-top: clamp(3rem, 4.5vw, 5.5rem);
+}
+
+/* Wszystko poza blokiem trzyma odstęp od prawej krawędzi */
+.wstep__tekst > :not(.wstep__blok) {
+  margin-right: var(--pad);
+}
+
+.wstep__tytul {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 5.2vw, 7rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.wstep__lead {
+  max-width: 38ch;
+  margin-top: clamp(1.25rem, 2vw, 2.25rem);
+  color: var(--tekst-2);
+  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  line-height: 1.6;
+}
+
+.wstep__odnosniki {
+  display: flex;
+  gap: clamp(2rem, 3vw, 3.5rem);
+  margin: clamp(2rem, 3vw, 3.25rem) 0 clamp(2.5rem, 3.5vw, 4rem);
+}
+
+/* Blok faktów: na dole kolumny, wystaje poniżej zdjęcia, dosunięty
+   do prawej krawędzi */
+.wstep__blok {
+  position: relative;
+  align-self: stretch;
+  margin: auto 0 calc(-1 * clamp(2.5rem, 4vw, 5rem)) calc(-1 * var(--zachodzi));
+  padding: clamp(2rem, 2.8vw, 3.25rem) var(--pad) clamp(2rem, 2.8vw, 3.25rem) var(--zachodzi);
+}
+
+.wstep__fakty {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: clamp(1.5rem, 2.2vw, 2.5rem) clamp(3rem, 5vw, 6rem);
+}
+
+.wstep__fakty li {
+  color: var(--tekst-2);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+.wstep__fakty strong {
+  display: block;
+  color: var(--roz);
+  font-family: var(--serif);
+  font-size: 1.75em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* =========================================================================
+   ZAJĘCIA — trzy jasne karty na krawędzi granatowego pasa;
+   na pasie pytanie i odnośnik do bezpłatnego testu
+   ========================================================================= */
+
+.zajecia {
+  padding-top: clamp(5rem, 8vw, 10rem);
+  background: var(--krem);
+}
+
+.zajecia .glowa,
+.zajecia__karty {
+  margin-inline: var(--pad);
+}
+
+.zajecia__karty {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+}
+
+.zajecia__karty li {
+  display: grid;
+  align-content: start;
+  gap: clamp(0.75rem, 1vw, 1.25rem);
+  padding: clamp(2rem, 2.8vw, 3.25rem) clamp(1.75rem, 2.5vw, 3rem);
+  background: #fbf9f5;
+}
+
+/* Tekst w kartach i blokach organizacji */
+.zajecia__karty p,
+.organizacja__os p,
+.organizacja__rytm p {
+  font-size: clamp(1.05rem, 1.2vw, 1.45rem);
+  line-height: 1.55;
+}
+
+/* Pas zaczyna się w połowie kart */
+.zajecia__pas {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+  margin-top: calc(-1 * var(--zakladka));
+  padding: calc(var(--zakladka) + clamp(1rem, 1.5vw, 2rem)) var(--pad) clamp(3.5rem, 5vw, 6rem);
+}
+
+.zajecia__pas p {
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+}
+
+/* =========================================================================
+   ORGANIZACJA — dwa semestry jako kremowe bloki z dużym „60 h”;
+   różowa kreska na końcu bloku to sprawdzian; pod spodem rytm tygodnia
+   ========================================================================= */
+
+.organizacja {
+  --blok: clamp(2rem, 3vw, 3.5rem);
+
+  padding: clamp(5rem, 8vw, 10rem) var(--pad);
+  background: var(--jasny);
+}
+
+.organizacja__os {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.organizacja__os li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: var(--blok);
+  border-right: 4px solid var(--roz);
+  background: var(--krem);
+}
+
+.organizacja__miesiace,
+.organizacja__test {
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
+}
+
+.organizacja__miesiace {
+  color: var(--tekst-2);
+}
+
+/* Sprawdzian: napis przy różowej kresce */
+.organizacja__test {
+  position: absolute;
+  top: var(--blok);
+  right: var(--blok);
+  color: var(--akcent-tekst);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.organizacja__os .organizacja__liczba {
+  margin-top: clamp(1rem, 1.5vw, 1.75rem);
+  font-family: var(--serif);
+  font-size: clamp(3rem, 4.5vw, 5.75rem);
+  line-height: 1;
+}
+
+.organizacja__rytm {
+  display: flex;
+  gap: clamp(3rem, 6vw, 8rem);
+  margin-top: clamp(3.5rem, 5vw, 6rem);
+  padding-top: clamp(1.5rem, 2vw, 2.25rem);
+  border-top: 1px solid var(--linia);
+}
+
+/* =========================================================================
+   W CENIE KURSU — tytuł i opis na granacie, pięć rzeczy na kremowym
+   polu przesuniętym w prawo i dosuniętym do prawej krawędzi
+   ========================================================================= */
+
+.cena {
+  padding: clamp(3.5rem, 5.5vw, 7rem) var(--pad);
+}
+
+.cena .glowa {
+  justify-content: start;
+  align-items: baseline;
+  gap: clamp(2rem, 4vw, 5rem);
+  margin-bottom: clamp(2rem, 3vw, 3.5rem);
+}
+
+/* Pole jasne w ciemnej sekcji: wraca do jasnych kolorów tekstu */
+.cena__pole {
+  --tekst: var(--granat);
+  --tekst-2: rgb(27 36 53 / 0.7);
+  --akcent-tekst: var(--roz-ciemny);
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.25vw, 2.5rem) clamp(2rem, 3.5vw, 4rem);
+  margin: 0 calc(-1 * var(--pad)) 0 clamp(5rem, 14vw, 18rem);
+  padding: clamp(2rem, 3vw, 3.5rem) var(--pad) clamp(2rem, 3vw, 3.5rem) clamp(2rem, 3.5vw, 4rem);
+  background: var(--krem);
+  color: var(--tekst);
+}
+
+.cena .nazwa {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.2rem, 1.45vw, 1.8rem);
+}
+
+.cena__pole p {
+  color: var(--tekst-2);
+  font-size: clamp(1rem, 1.1vw, 1.35rem);
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   JAK ZACZĄĆ — niska sekcja na kremie; na środku granatowy prostokąt
+   z kontaktem i obok tytuł
+   ========================================================================= */
+
+.zacznij {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 4.5vw, 8rem);
+  padding: clamp(2rem, 3vw, 3.5rem) var(--pad);
+  background: var(--krem);
+}
+
+.zacznij .tytul {
+  flex: none;
+}
+
+.zacznij .tytul em {
+  display: block;
+  color: var(--akcent-tekst);
+}
+
+.zacznij__kontakt {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 1.4vw, 1.5rem);
+  padding: clamp(1.5rem, 2.2vw, 2.5rem) clamp(2rem, 3.5vw, 4.5rem);
+}
+
+.zacznij__tel {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.2vw, 4.2rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.zacznij__wiersz {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+}
+
+.zacznij__mail {
+  color: var(--tekst-2);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+}
