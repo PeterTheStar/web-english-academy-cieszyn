@@ -52,18 +52,15 @@
 }
 
 .wstep__tytul {
-  font-family: var(--serif);
   font-size: clamp(3.2rem, 5.2vw, 7rem);
-  font-weight: 400;
   line-height: 1.02;
-  letter-spacing: -0.015em;
 }
 
 .wstep__lead {
   max-width: 38ch;
   margin-top: clamp(1rem, 1.5vw, 1.75rem);
   color: var(--tekst-2);
-  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
   line-height: 1.6;
 }
 
@@ -75,7 +72,7 @@
 
 /* Kartka z faktami: wychodzi poniżej zdjęcia o --wystaje */
 .wstep__blok {
-  --tekst-2: rgb(27 36 53 / 0.7);
+  --tekst-2: var(--granat-2);
 
   width: 72%;
   margin: auto var(--pad) calc(-1 * var(--wystaje)) auto;
@@ -155,7 +152,7 @@
 }
 
 .rodzaje__lista p {
-  font-size: clamp(1.05rem, 1.2vw, 1.45rem);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
   line-height: 1.55;
 }
 
@@ -194,19 +191,18 @@
 
 .atuty__wiersze p {
   color: var(--tekst-2);
-  font-size: clamp(1rem, 1.1vw, 1.35rem);
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
+}
+
+/* Rysunki przy powodach są tylko na telefonie */
+.atuty__ikona {
+  display: none;
 }
 
 /* Jasny blok: wychodzi ponad sekcję o --wychodzi, do prawej krawędzi */
 .atuty__blok {
-  --tekst: var(--granat);
-  --tekst-2: rgb(27 36 53 / 0.7);
-  --akcent-tekst: var(--roz-ciemny);
-
   margin: calc(-1 * (var(--gora) + var(--wychodzi))) calc(-1 * var(--pad)) 0 0;
   padding: clamp(2rem, 3vw, 3.5rem) var(--pad) clamp(2rem, 3vw, 3.5rem) clamp(2rem, 3vw, 3.5rem);
-  background: var(--papier);
-  color: var(--tekst);
 }
 
 .atuty__blok-tytul {
@@ -218,7 +214,7 @@
 .atuty__blok p:not(.atuty__blok-tytul) {
   margin-block: clamp(0.75rem, 1vw, 1.25rem) clamp(1.5rem, 2.2vw, 2.5rem);
   color: var(--tekst-2);
-  font-size: clamp(1rem, 1.1vw, 1.35rem);
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
 }
 
 /* =========================================================================
@@ -274,4 +270,258 @@
 .zacznij__mail {
   color: var(--tekst-2);
   font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+}
+
+/* =========================================================================
+   TABLET — fakty 2 × 2, kontakt pod tytułem (obok siebie się nie mieszczą)
+   ========================================================================= */
+
+@media (max-width: 63.75rem) {
+  .wstep__fakty {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zacznij__uklad {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 2.5rem;
+  }
+}
+
+/* =========================================================================
+   TELEFON — wszystko w jednej kolumnie
+   ========================================================================= */
+
+@media (max-width: 48rem) {
+  .rodzaje,
+  .zacznij {
+    padding-block: 4rem;
+  }
+
+  .rodzaje__uklad,
+  .rodzaje__lista,
+  .atuty__uklad,
+  .atuty__wiersze li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atuty,
+  .zacznij {
+    text-align: center;
+  }
+
+  /* Pole z ofertą i kontakt pod nim: razem jedno granatowe pole */
+  .atuty__blok,
+  .zacznij__kontakt {
+    --tekst: var(--jasny);
+    --tekst-2: var(--jasny-2);
+    --akcent-tekst: var(--roz-jasny);
+
+    background: var(--granat);
+    color: var(--tekst);
+  }
+
+  /* Wstęp: tekst na przyciemnionym zdjęciu, kartka z faktami do prawej krawędzi */
+  .wstep {
+    --wystaje: 4rem;
+  }
+
+  /* Zdjęcie kończy się pod pełnym granatem, żeby było widać stół, nie sam sufit */
+  .wstep__foto {
+    min-height: 68%;
+    object-position: 62% 50%;
+  }
+
+  .wstep__tekst {
+    min-height: 0;
+    padding-top: clamp(6rem, min(42vw, 26svh), 14rem); /* svh: niżej, gdy telefon leży poziomo */
+    background: linear-gradient(to top, var(--granat-gleboki) 34%, rgb(20 27 41 / 0.75) 62%, rgb(20 27 41 / 0.1));
+  }
+
+  .wstep__tekst > :not(.wstep__blok) {
+    margin-right: var(--pad);
+  }
+
+  .wstep__tytul {
+    font-size: min(2.8rem, 11.5vw);
+  }
+
+  .wstep__lead {
+    font-size: min(1.1rem, 5.2vw);
+  }
+
+  .wstep__odnosniki {
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-block: 0.75rem 0;
+  }
+
+  .wstep__odnosniki .odnosnik {
+    padding-top: 1rem; /* 44 px pod palec */
+    font-size: clamp(15px, 4.3vw, 1.1rem);
+  }
+
+  .wstep__blok {
+    align-self: stretch;
+    width: auto;
+    margin: 2.25rem 0 calc(-1 * var(--wystaje)) min(2.5rem, 7vw);
+    padding: 1.75rem var(--pad) 1.75rem min(1.75rem, 6vw);
+  }
+
+  .wstep__fakty {
+    gap: 1.5rem min(1rem, 3vw);
+  }
+
+  .wstep__fakty li {
+    font-size: min(1rem, 4.2vw);
+  }
+
+  .wstep__fakty strong {
+    font-size: min(1.5rem, 5.6vw);
+  }
+
+  /* Rodzaje: granatowy blok z tytułem na całą szerokość, pod nim lista
+     na kremie; zamiast krzyża linia między punktami */
+  .rodzaje__glowa {
+    gap: 1rem;
+    padding: 3rem var(--pad);
+  }
+
+  .rodzaje__lista {
+    padding: 1.25rem var(--pad) 0;
+  }
+
+  .rodzaje__lista li:nth-child(n) {
+    padding: 1.75rem 0;
+    border: 0;
+  }
+
+  .rodzaje__lista li:not(:last-child) {
+    border-bottom: 1px solid var(--linia);
+  }
+
+  .rodzaje__lista li:last-child {
+    padding-bottom: 0;
+  }
+
+  .rodzaje .nazwa {
+    margin-bottom: 0.6rem;
+    font-size: min(1.75rem, 7.6vw);
+    line-height: 1.15;
+  }
+
+  .rodzaje__lista p {
+    line-height: 1.6;
+  }
+
+  /* Dlaczego my: jasny róż, trzy powody z rysunkami obok siebie, środkowy niżej */
+  .atuty {
+    --tekst: var(--granat);
+    --tekst-2: rgb(27 36 53 / 0.75);
+    --akcent-tekst: var(--granat);
+    --gora: 4rem;
+
+    padding-bottom: 0;
+    background: var(--roz-blady);
+  }
+
+  .atuty__uklad {
+    gap: 2.5rem;
+  }
+
+  .atuty__wiersze {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: min(0.75rem, 2.5vw);
+  }
+
+  .atuty__wiersze li {
+    align-content: start;
+    justify-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .atuty__wiersze li:nth-child(2) {
+    padding-top: 2rem;
+  }
+
+  .atuty__ikona {
+    display: block;
+    width: min(5.5rem, 21vw);
+    height: auto;
+    margin-bottom: 0.6rem;
+    padding: min(1.5rem, 5.75vw);
+    border-radius: 50%;
+    background: var(--papier);
+    fill: none;
+    stroke: var(--roz-ciemny);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .atuty .nazwa {
+    font-size: min(1.4rem, 5vw);
+    line-height: 1.15;
+  }
+
+  .atuty__wiersze p {
+    font-size: min(1rem, 4vw);
+    line-height: 1.35;
+  }
+
+  /* Oferta schodzi na krem o tyle, ile ma górny odstęp kontaktu */
+  .atuty__blok {
+    margin: 0 0 -4rem;
+    padding: 2.25rem min(1.5rem, 5vw) 0;
+  }
+
+  .atuty__blok-tytul {
+    font-size: min(1.5rem, 6.6vw);
+  }
+
+  /* Kontakt: sam telefon i e-mail; zachętę i zdanie ma już pole z ofertą */
+  .atuty__blok .odnosnik,
+  .zacznij .lead,
+  .zacznij .odnosnik {
+    display: none;
+  }
+
+  /* Tytuł tylko dla czytników i odnośnika „Zapytaj o ofertę” ze wstępu,
+     który ma pokazać całe pole razem z ofertą */
+  .zacznij .tytul {
+    position: absolute;
+    clip-path: inset(50%);
+    scroll-margin-top: 16rem;
+  }
+
+  .zacznij__uklad {
+    justify-items: stretch;
+    gap: 0;
+  }
+
+  .zacznij__kontakt {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: -1px; /* bez włosowej szpary pod polem z ofertą */
+    padding: 0.5rem min(1.25rem, 4vw) 2rem;
+  }
+
+  .zacznij__tel {
+    padding-block: 0.5rem;
+    color: var(--akcent-tekst);
+    font-size: min(2.75rem, 11.5vw);
+  }
+
+  .zacznij__wiersz {
+    padding: 0;
+    border: 0;
+  }
+
+  .zacznij__mail {
+    padding-block: 0.8rem; /* 44 px pod palec */
+    font-size: min(1.05rem, 4.8vw);
+  }
 }

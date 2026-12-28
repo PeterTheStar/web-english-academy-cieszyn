@@ -1,99 +1,5 @@
-/* Kursy dla dorosłych — style sekcji tej strony. Fonty, kolory, nagłówek
-   i stopka są w css/wspolne.css (dołączany wcześniej). */
-
-/* =========================================================================
-   WSTĘP — zdjęcie po lewej zachodzi na granatowy pas z menu; tekst na
-   kremie; granatowy blok faktów sięga w lewo nad róg zdjęcia
-   ========================================================================= */
-
-.wstep {
-  --odstep: clamp(3rem, 6vw, 8rem);
-  --zachodzi: calc(var(--odstep) + clamp(4rem, 8vw, 10rem));
-
-  background: var(--krem);
-}
-
-.wstep__pasek {
-  padding-bottom: var(--zakladka);
-}
-
-.wstep__uklad {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: var(--odstep);
-  padding-bottom: clamp(4rem, 6vw, 7rem);
-}
-
-.wstep__foto {
-  width: 100%;
-  height: calc(100% + var(--zakladka));
-  margin-top: calc(-1 * var(--zakladka));
-  object-fit: cover;
-}
-
-.wstep__tekst {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  padding-top: clamp(3rem, 4.5vw, 5.5rem);
-}
-
-/* Wszystko poza blokiem trzyma odstęp od prawej krawędzi */
-.wstep__tekst > :not(.wstep__blok) {
-  margin-right: var(--pad);
-}
-
-.wstep__tytul {
-  font-family: var(--serif);
-  font-size: clamp(3.2rem, 5.2vw, 7rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-}
-
-.wstep__lead {
-  max-width: 38ch;
-  margin-top: clamp(1.25rem, 2vw, 2.25rem);
-  color: var(--tekst-2);
-  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
-  line-height: 1.6;
-}
-
-.wstep__odnosniki {
-  display: flex;
-  gap: clamp(2rem, 3vw, 3.5rem);
-  margin: clamp(2rem, 3vw, 3.25rem) 0 clamp(2.5rem, 3.5vw, 4rem);
-}
-
-/* Blok faktów: na dole kolumny, wystaje poniżej zdjęcia, dosunięty
-   do prawej krawędzi */
-.wstep__blok {
-  position: relative;
-  align-self: stretch;
-  margin: auto 0 calc(-1 * clamp(2.5rem, 4vw, 5rem)) calc(-1 * var(--zachodzi));
-  padding: clamp(2rem, 2.8vw, 3.25rem) var(--pad) clamp(2rem, 2.8vw, 3.25rem) var(--zachodzi);
-}
-
-.wstep__fakty {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  gap: clamp(1.5rem, 2.2vw, 2.5rem) clamp(3rem, 5vw, 6rem);
-}
-
-.wstep__fakty li {
-  color: var(--tekst-2);
-  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
-}
-
-.wstep__fakty strong {
-  display: block;
-  color: var(--roz);
-  font-family: var(--serif);
-  font-size: 1.75em;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.25;
-}
+/* Kursy dla dorosłych — style sekcji tej strony. Wspólne style
+   są w css/wspolne.css i css/kursy.css (dołączane wcześniej). */
 
 /* =========================================================================
    ZAJĘCIA — trzy jasne karty na krawędzi granatowego pasa;
@@ -122,14 +28,14 @@
   align-content: start;
   gap: clamp(0.75rem, 1vw, 1.25rem);
   padding: clamp(2rem, 2.8vw, 3.25rem) clamp(1.75rem, 2.5vw, 3rem);
-  background: #fbf9f5;
+  background: var(--papier);
 }
 
 /* Tekst w kartach i blokach organizacji */
 .zajecia__karty p,
 .organizacja__os p,
 .organizacja__rytm p {
-  font-size: clamp(1.05rem, 1.2vw, 1.45rem);
+  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
   line-height: 1.55;
 }
 
@@ -214,30 +120,17 @@
    polu przesuniętym w prawo i dosuniętym do prawej krawędzi
    ========================================================================= */
 
-.cena {
-  padding: clamp(3.5rem, 5.5vw, 7rem) var(--pad);
-}
-
 .cena .glowa {
-  justify-content: start;
-  align-items: baseline;
-  gap: clamp(2rem, 4vw, 5rem);
   margin-bottom: clamp(2rem, 3vw, 3.5rem);
 }
 
-/* Pole jasne w ciemnej sekcji: wraca do jasnych kolorów tekstu */
 .cena__pole {
-  --tekst: var(--granat);
-  --tekst-2: rgb(27 36 53 / 0.7);
-  --akcent-tekst: var(--roz-ciemny);
-
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 2.25vw, 2.5rem) clamp(2rem, 3.5vw, 4rem);
   margin: 0 calc(-1 * var(--pad)) 0 clamp(5rem, 14vw, 18rem);
   padding: clamp(2rem, 3vw, 3.5rem) var(--pad) clamp(2rem, 3vw, 3.5rem) clamp(2rem, 3.5vw, 4rem);
   background: var(--krem);
-  color: var(--tekst);
 }
 
 .cena .nazwa {
@@ -247,54 +140,257 @@
 
 .cena__pole p {
   color: var(--tekst-2);
-  font-size: clamp(1rem, 1.1vw, 1.35rem);
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
   line-height: 1.5;
 }
 
 /* =========================================================================
-   JAK ZACZĄĆ — niska sekcja na kremie; na środku granatowy prostokąt
-   z kontaktem i obok tytuł
+   WĄSKI TABLET — odnośniki, fakty i kontakt mieszczą się w kolumnach
    ========================================================================= */
 
-.zacznij {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(2rem, 4.5vw, 8rem);
-  padding: clamp(2rem, 3vw, 3.5rem) var(--pad);
-  background: var(--krem);
+@media (max-width: 54rem) {
+  .wstep__odnosniki {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .wstep__fakty {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 1.5rem;
+  }
+
+  .zacznij {
+    gap: 1.5rem;
+  }
 }
 
-.zacznij .tytul {
-  flex: none;
-}
+/* =========================================================================
+   TELEFON — wszystko w jednej kolumnie
+   ========================================================================= */
 
-.zacznij .tytul em {
-  display: block;
-  color: var(--akcent-tekst);
-}
+@media (max-width: 48rem) {
+  .wstep,
+  .zajecia,
+  .organizacja {
+    --karta: min(1.25rem, 5vw); /* margines wewnątrz jasnych kart */
+  }
 
-.zacznij__kontakt {
-  display: grid;
-  justify-items: center;
-  gap: clamp(1rem, 1.4vw, 1.5rem);
-  padding: clamp(1.5rem, 2.2vw, 2.5rem) clamp(2rem, 3.5vw, 4.5rem);
-}
+  .zajecia,
+  .organizacja {
+    padding-block: 4rem;
+  }
 
-.zacznij__tel {
-  font-family: var(--serif);
-  font-size: clamp(2.2rem, 3.2vw, 4.2rem);
-  line-height: 1;
-  white-space: nowrap;
-}
+  .zajecia .glowa,
+  .organizacja .glowa {
+    margin-bottom: 2rem;
+  }
 
-.zacznij__wiersz {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(1.5rem, 2.5vw, 3rem);
-}
+  .zajecia__karty,
+  .organizacja__os,
+  .cena__pole {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.zacznij__mail {
-  color: var(--tekst-2);
-  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
+  /* Listy jasne na komputerze, tu na granacie: jasny tekst */
+  .zajecia__karty,
+  .cena__pole {
+    --tekst: var(--jasny);
+    --tekst-2: var(--jasny-2);
+    --akcent-tekst: var(--roz-jasny);
+
+    background: var(--granat);
+    color: var(--tekst);
+  }
+
+  .wstep__odnosniki .odnosnik {
+    font-size: clamp(15px, 4.3vw, 1.1rem);
+  }
+
+  .zajecia__pas .odnosnik {
+    padding-top: 0.75rem; /* 44 px pod palec */
+    font-size: min(1.1rem, 6vw);
+  }
+
+  /* Wstęp: duże zdjęcie, zachodzi na nie jasna karta z tekstem */
+  .wstep__uklad {
+    display: block;
+    padding-bottom: 0;
+  }
+
+  .wstep__foto {
+    height: clamp(11rem, min(60vw, 45svh), 24rem); /* svh: niżej, gdy telefon leży poziomo */
+    margin-top: 0;
+  }
+
+  .wstep__tekst {
+    position: relative;
+    margin: -4.5rem var(--pad) 0;
+    padding: var(--karta) var(--karta) 1.5rem;
+    background: var(--papier);
+  }
+
+  .wstep__tekst > :not(.wstep__blok) {
+    margin-right: 0;
+  }
+
+  /* Pod faktami, więc przy wejściu na stronę pojawiają się po nich */
+  .wstep__odnosniki {
+    --kolej: 3;
+
+    order: 1;
+    gap: 0 1rem;
+    margin-block: 0.75rem 0;
+  }
+
+  /* Fakty jednym akapitem, rozdzielone kropką */
+  .wstep__blok {
+    margin: 1.25rem 0 0;
+  }
+
+  .wstep__fakty {
+    --kolej: 2;
+
+    display: block;
+    line-height: 1.9;
+  }
+
+  .wstep__fakty li,
+  .wstep__fakty strong {
+    display: inline;
+    font-size: 1.05rem;
+  }
+
+  .wstep__fakty strong {
+    color: var(--akcent-tekst);
+    font-size: 1.25rem;
+  }
+
+  .wstep__fakty strong::after {
+    content: " ";
+  }
+
+  .wstep__fakty li + li::before {
+    content: " · ";
+  }
+
+  /* Zajęcia: punkty na granacie, pytanie o poziom na jasnym polu,
+     które wystaje poza granat */
+  .zajecia {
+    padding-bottom: 3rem;
+  }
+
+  .zajecia__karty {
+    gap: 1.5rem;
+    margin-inline: 0;
+    padding: 2.5rem var(--pad) 6rem;
+  }
+
+  .zajecia__karty li {
+    gap: 0.4rem;
+    padding: 0;
+    background: none;
+  }
+
+  .zajecia__pas {
+    --tekst: var(--granat);
+    --tekst-2: var(--granat-2);
+    --akcent-tekst: var(--roz-ciemny);
+
+    position: relative;
+    flex-direction: column;
+    gap: 0;
+    margin: -3.5rem var(--pad) 0;
+    padding: 1.5rem var(--karta);
+    background: var(--papier);
+  }
+
+  /* Organizacja: oba semestry na jednej karcie, „60 h” po prawej,
+     rytm tygodnia na jej granatowym dole */
+  .organizacja__os {
+    gap: 0;
+    padding-block: 0.4rem;
+    background: var(--papier);
+  }
+
+  .organizacja__os li {
+    grid-template:
+      "nazwa liczba"
+      "miesiace liczba"
+      "test godziny" / minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0 min(1rem, 3vw);
+    padding: var(--karta);
+    border: 0;
+    background: none;
+  }
+
+  .organizacja__os p,
+  .organizacja__miesiace,
+  .organizacja__test {
+    font-size: min(1rem, 4.2vw);
+  }
+
+  .organizacja__os .nazwa {
+    grid-area: nazwa;
+    font-size: min(1.3rem, 5.8vw);
+  }
+
+  .organizacja__miesiace {
+    grid-area: miesiace;
+  }
+
+  .organizacja__test {
+    position: static;
+    grid-area: test;
+    margin-top: 0.25rem;
+  }
+
+  .organizacja__os p {
+    grid-area: godziny;
+  }
+
+  .organizacja__os .organizacja__liczba {
+    grid-area: liczba;
+    align-self: end;
+    margin: 0;
+    font-size: min(3.5rem, 15vw);
+  }
+
+  .organizacja__rytm {
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0;
+    padding: var(--karta);
+    border: 0;
+    background: var(--granat);
+    color: var(--jasny);
+  }
+
+  /* W cenie kursu: lista wprost na granacie, duże nazwy */
+  .cena .glowa {
+    align-items: start;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .cena__pole {
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cena .nazwa {
+    margin-bottom: 0.6rem;
+    font-size: min(1.75rem, 7.6vw);
+    line-height: 1.15;
+  }
+
+  .cena__pole p {
+    line-height: 1.6;
+  }
+
+  .zacznij {
+    gap: 2rem;
+  }
 }

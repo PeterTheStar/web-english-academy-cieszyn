@@ -15,13 +15,14 @@
 <body>
 
   <section class="wstep" aria-label="Wstęp">
-    <div class="wstep__pasek ciemne">
+    <div class="ciemne">
       <header class="naglowek">
         <a class="naglowek__marka" href="./">
           <img src="img/logo.jpg" alt="" width="512" height="512">
           <span>English Academy</span>
         </a>
-        <nav aria-label="Nawigacja główna">
+        <button class="naglowek__przycisk" type="button" popovertarget="menu">Menu</button>
+        <nav id="menu" popover aria-label="Nawigacja główna">
           <ul class="naglowek__menu">
             <li class="naglowek__kursy">
               <button class="naglowek__rozwin" type="button">Kursy językowe <svg class="naglowek__strzalka" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -37,6 +38,10 @@
             <li><a href="o-nas.html">O&nbsp;nas</a></li>
             <li><a href="kontakt.html">Kontakt</a></li>
           </ul>
+          <p class="naglowek__kontakt">
+            <a href="tel:+48338510326">+48&nbsp;33&nbsp;851&nbsp;03&nbsp;26</a>
+            <a href="https://www.facebook.com/englishacademycallan">Facebook</a>
+          </p>
         </nav>
         <a class="naglowek__fb" href="https://www.facebook.com/englishacademycallan" aria-label="English Academy na Facebooku">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
@@ -85,12 +90,12 @@
       <div>
         <h2 class="tytul" id="atuty">Dlaczego firmy wybierają nas</h2>
         <ul class="atuty__wiersze">
-          <li><h3 class="nazwa">Program pod firmę</h3><p>zamiast gotowego schematu</p></li>
-          <li><h3 class="nazwa">Miejsce i&nbsp;czas</h3><p>wskazane przez Państwa</p></li>
-          <li><h3 class="nazwa">Egzaminy</h3><p>certyfikaty językowe</p></li>
+          <li><svg class="atuty__ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg><h3 class="nazwa">Program pod firmę</h3><p>zamiast gotowego schematu</p></li>
+          <li><svg class="atuty__ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3 class="nazwa">Miejsce i&nbsp;czas</h3><p>wskazane przez Państwa</p></li>
+          <li><svg class="atuty__ikona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/><path d="m9.8 9 1.6 1.6 2.9-3"/></svg><h3 class="nazwa">Egzaminy</h3><p>certyfikaty językowe</p></li>
         </ul>
       </div>
-      <div class="atuty__blok">
+      <div class="atuty__blok jasne">
         <p class="atuty__blok-tytul">Ofertę dla Państwa firmy przygotuje bezpłatnie nasz Doradca Językowy.</p>
         <p>Wystarczy krótka wiadomość.</p>
         <a class="odnosnik" href="#zacznij">Zapytaj o&nbsp;ofertę <span aria-hidden="true">→</span></a>

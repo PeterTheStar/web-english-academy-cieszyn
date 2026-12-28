@@ -37,11 +37,6 @@
 
 .wstep__tytul {
   padding-top: calc(var(--zakladka) + 1.75rem);
-  font-family: var(--serif);
-  font-size: clamp(2.6rem, 4vw, 5.2rem);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
 }
 
 .wstep__odnosniki {
@@ -93,6 +88,11 @@
 .wstep__ceny li:first-child strong {
   font-size: clamp(2.8rem, 4vw, 4.8rem);
   line-height: 1;
+}
+
+/* Przypis do gwiazdki przy −5%, tylko na telefonie */
+.wstep__przypis {
+  display: none;
 }
 
 /* =========================================================================
@@ -214,12 +214,8 @@
 }
 
 .rabaty__okres {
-  --tekst: var(--granat);
-  --tekst-2: rgb(27 36 53 / 0.7);
-
   padding: clamp(1.75rem, 2.5vw, 2.75rem) var(--pole-pad);
   background: var(--krem);
-  color: var(--tekst);
 }
 
 .rabaty__okres p {
@@ -243,12 +239,8 @@
   align-items: center;
 }
 
-.platnosci__lead {
-  max-width: 34ch;
+.platnosci .lead {
   margin-top: 1rem;
-  color: var(--tekst-2);
-  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
-  line-height: 1.6;
 }
 
 .platnosci__dane {
@@ -280,4 +272,355 @@
   font-size: clamp(2rem, 3vw, 3.6rem);
   line-height: 1.1;
   white-space: nowrap;
+}
+
+/* =========================================================================
+   TABLET I MAŁY LAPTOP — bloki pod sobą zamiast obok siebie
+   ========================================================================= */
+
+@media (max-width: 74.5rem) {
+  .rabaty__uklad {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .rabaty__okres {
+    grid-column: 1 / -1;
+    margin-top: 3rem;
+  }
+
+  .platnosci__uklad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .platnosci .lead {
+    max-width: none;
+  }
+}
+
+/* =========================================================================
+   TELEFON — wszystko w jednej kolumnie
+   ========================================================================= */
+
+@media (max-width: 48rem) {
+  /* Wstęp: tytuł na granacie, pod nim ceny na trzech przekrzywionych
+     metkach z dziurką: duża po lewej, dwie mniejsze po prawej */
+  .wstep__pasek {
+    padding-bottom: 0;
+  }
+
+  .wstep__uklad {
+    display: block;
+    margin-top: -1px; /* bez jasnej szparki pod nagłówkiem */
+    background: linear-gradient(var(--granat) 9rem, transparent 0);
+  }
+
+  .wstep__tytul {
+    padding: 1.5rem 0;
+    color: var(--jasny);
+    font-size: min(2.8rem, 11.5vw);
+  }
+
+  .wstep__odnosniki {
+    display: none;
+  }
+
+  .wstep__ceny {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 0.75rem;
+    width: 92%;
+    margin-inline: auto;
+    padding: 0;
+    background: none;
+    text-align: center;
+  }
+
+  .wstep__ceny li {
+    align-content: center;
+    padding: 2.3rem min(0.6rem, 2.5vw) 0.9rem;
+    background: var(--papier);
+    clip-path: polygon(1.25rem 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 0 100%, 0 1.25rem);
+    mask: radial-gradient(circle at 50% 1.15rem, transparent 0.35rem, #000 0.4rem);
+    font-size: min(0.95rem, 4vw);
+    rotate: 1.5deg;
+  }
+
+  .wstep__ceny strong {
+    font-size: min(1.9rem, 8vw);
+    white-space: nowrap;
+  }
+
+  .wstep__ceny small {
+    display: block;
+    margin: 0;
+    font-size: min(1rem, 4vw);
+  }
+
+  .wstep__ceny li:first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    margin: 0;
+    padding-bottom: 0.9rem;
+    border: 0;
+    background: var(--roz);
+    rotate: -2deg;
+  }
+
+  .wstep__ceny li:first-child strong {
+    font-size: min(3.5rem, 13vw);
+  }
+
+  .wstep__ceny li:last-child {
+    --tekst: var(--jasny);
+    --tekst-2: var(--jasny-2);
+
+    background: var(--granat);
+    rotate: -1deg;
+  }
+
+  .wstep__ceny li:last-child strong::after {
+    content: "*";
+    color: var(--roz);
+  }
+
+  .wstep__przypis {
+    display: block;
+    padding: 1.25rem 0 0.5rem;
+    color: var(--tekst-2);
+    font-size: min(0.95rem, 4vw);
+    text-align: center;
+  }
+
+  /* Ceny: lekcje indywidualne na różowym polu, pod nimi jedna tabela:
+     cena dla dzieci | liczba osób | cena dla dorosłych */
+  .ceny {
+    padding-block: 3rem 4rem;
+  }
+
+  .ceny__grupy {
+    grid-template-columns: 2fr 1fr;
+    gap: 0;
+  }
+
+  /* Listy wyrównane do dołu, więc wiersze dzieci i dorosłych są równo */
+  .ceny__grupa {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 0 1.25rem;
+    text-align: center;
+  }
+
+  .ceny__grupa:first-child {
+    margin-right: -1px; /* bez szparki między kolumnami */
+  }
+
+  .ceny__grupa:nth-child(2) {
+    grid-column: 1 / -1;
+    order: -1;
+    margin: 0;
+    padding-inline: min(1.5rem, 5.5vw);
+    background: var(--roz);
+    text-align: left;
+  }
+
+  .ceny .nazwa {
+    font-size: min(1.25rem, 5.2vw);
+  }
+
+  .ceny__uwaga {
+    margin-bottom: 1.25rem;
+    padding-inline: 0.35rem;
+    font-size: min(0.85rem, 3.3vw);
+  }
+
+  .ceny__grupa:nth-child(2) .nazwa {
+    font-size: min(1.5rem, 6.4vw);
+  }
+
+  .ceny__grupa:nth-child(2) .ceny__uwaga {
+    padding: 0;
+    font-size: min(0.95rem, 4vw);
+  }
+
+  .ceny__lista {
+    margin-top: auto;
+  }
+
+  .ceny__lista li {
+    border: 0;
+    font-size: min(1rem, 4.4vw);
+  }
+
+  .ceny__lista b {
+    font-size: min(1.4rem, 6vw);
+    white-space: nowrap;
+  }
+
+  /* Dzieci zajmują dwie z trzech kolumn: cenę i liczbę osób */
+  .ceny__grupa:first-child :is(.nazwa, .ceny__uwaga) {
+    width: 50%;
+  }
+
+  .ceny__grupa:first-child li {
+    flex-direction: row-reverse;
+    gap: 0;
+  }
+
+  .ceny__grupa:first-child li > * {
+    flex: 1;
+  }
+
+  .ceny__grupa:first-child span {
+    color: var(--tekst-2);
+  }
+
+  /* U dorosłych liczba osób zostaje tylko dla czytników ekranu */
+  .ceny__grupa:last-child li {
+    justify-content: center;
+  }
+
+  .ceny__grupa:last-child span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Rabaty: każda sytuacja na osobnym kuponie z wycięciami,
+     po lewej „5%” na różu */
+  .rabaty {
+    padding-block: 4rem;
+  }
+
+  .rabaty__uklad {
+    display: block;
+  }
+
+  .rabaty__ile {
+    display: none;
+  }
+
+  .rabaty__wstep::before {
+    content: "5% ";
+  }
+
+  .rabaty__wstep,
+  .rabaty__przyklad,
+  .rabaty__okres p {
+    font-size: min(1.05rem, 4.6vw);
+  }
+
+  .rabaty__lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .rabaty__lista li {
+    --rwanie: min(6rem, 26vw); /* szerokość części z „5%” */
+
+    display: grid;
+    grid-template-columns: var(--rwanie) minmax(0, 1fr);
+    align-items: center;
+    column-gap: min(1.25rem, 4vw);
+    min-height: 5.25rem;
+    padding: 0.75rem min(1rem, 3vw) 0.75rem 0;
+    border: 0;
+    background: linear-gradient(to right, var(--roz) var(--rwanie), var(--papier) 0);
+    color: var(--granat);
+    font-size: min(1.15rem, 5vw);
+    line-height: 1.3;
+    mask:
+      radial-gradient(circle at var(--rwanie) 0, transparent 0.6rem, #000 0.65rem) top / 100% 51% no-repeat,
+      radial-gradient(circle at var(--rwanie) 100%, transparent 0.6rem, #000 0.65rem) bottom / 100% 51% no-repeat;
+  }
+
+  .rabaty__lista li::before {
+    content: "5%";
+    font-size: min(2.2rem, 9.5vw);
+    text-align: center;
+  }
+
+  .rabaty__okres {
+    margin-top: 2.5rem;
+    padding: 1.75rem min(1.5rem, 5.5vw);
+  }
+
+  .rabaty__okres .nazwa {
+    font-size: min(1.5rem, 6.4vw);
+  }
+
+  /* Płatności: granatowa karta płatnicza (bank, numer konta, odbiorca),
+     pod nią tytuł przelewu */
+  .platnosci {
+    padding-block: 4rem;
+  }
+
+  .platnosci .lead {
+    font-size: min(1.1rem, 4.8vw);
+  }
+
+  .platnosci__dane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .platnosci__dane div {
+    --tekst: var(--jasny);
+    --tekst-2: var(--jasny-2);
+
+    margin-bottom: -1px; /* bez szparek między częściami karty */
+    padding: 1rem 4vw;
+    background: var(--granat);
+    color: var(--tekst);
+  }
+
+  .platnosci__dane div:first-child {
+    padding-top: 1.5rem;
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+
+  .platnosci__dane div:first-child dt {
+    display: none;
+  }
+
+  .platnosci__dane div:first-child dd {
+    color: var(--roz);
+  }
+
+  .platnosci__dane div:nth-child(2) {
+    grid-row: auto;
+  }
+
+  .platnosci__dane div:nth-child(3) {
+    padding-bottom: 1.75rem;
+    border-radius: 0 0 1.25rem 1.25rem;
+  }
+
+  .platnosci__dane div:last-child {
+    --tekst: var(--granat);
+    --tekst-2: var(--granat-2);
+
+    padding-block: 1.5rem 0;
+    background: none;
+  }
+
+  .platnosci__dane dt {
+    font-size: min(0.95rem, 4vw);
+  }
+
+  .platnosci__dane dd {
+    font-size: min(1.2rem, 5.2vw);
+  }
+
+  /* Numer wypełnia szerokość karty w jednej linii (ma ok. 16.4 em);
+     przytrzymanie palcem zaznacza go w całości */
+  .platnosci__dane .platnosci__konto {
+    font-size: min(1.9rem, calc((92vw - 2 * var(--pad)) / 16.4));
+    line-height: 1.5;
+    -webkit-user-select: all;
+    user-select: all;
+  }
 }

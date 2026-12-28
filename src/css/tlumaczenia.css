@@ -23,14 +23,6 @@
   background: var(--papier);
 }
 
-.wstep__tytul {
-  font-family: var(--serif);
-  font-size: clamp(2.6rem, 4vw, 5.2rem);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-}
-
 .wstep__dol {
   display: flex;
   flex-wrap: wrap;
@@ -104,21 +96,16 @@
 }
 
 .jezyki__pole {
-  --tekst: var(--granat);
-  --akcent-tekst: var(--roz-ciemny);
-
   max-width: 76rem;
   margin-inline: auto;
   padding: clamp(3rem, 5vw, 5.5rem) clamp(2rem, 4vw, 4.5rem);
-  background: var(--papier);
-  color: var(--tekst);
 }
 
 /* Mały różowy napis nad językami */
 .jezyki h2 {
   color: var(--akcent-tekst);
   font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
   font-weight: 400;
 }
 
@@ -146,127 +133,260 @@
 }
 
 /* =========================================================================
-   WYCENA — formularz w jasnym polu, granatowy blok z kontaktem
-   nachodzi na jego prawy róg
+   WYCENA — wspólny formularz (css/wspolne.css); w bloku telefon i e-mail
    ========================================================================= */
 
-.wycena {
-  position: relative;
-  padding: clamp(5rem, 8vw, 9rem) var(--pad);
-  background: var(--krem);
-}
-
-.wycena__karta {
-  margin-right: clamp(10rem, 22vw, 30rem);
-  padding: var(--pole-pad);
-  background: var(--papier);
-}
-
-/* Pola: mały podpis, pod nim wpis na cienkiej linii */
-.wycena__formularz {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 2.5vw, 2.5rem) clamp(2rem, 3vw, 3.5rem);
-  margin-top: clamp(2rem, 3vw, 3rem);
-  padding-top: clamp(2rem, 3vw, 3rem);
-  border-top: 1px solid var(--roz);
-}
-
-.wycena label,
-.wycena legend {
-  color: var(--tekst-2);
-  font-size: 0.95rem;
-}
-
-.wycena input:is([type="text"], [type="email"], [type="tel"]) {
-  width: 100%;
-  padding: 0.5em 0;
-  border: 0;
-  border-bottom: 1px solid var(--linia);
-  background: none;
-  color: var(--tekst);
-  font: inherit;
-  font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
-}
-
-.wycena input:focus {
-  border-bottom-color: var(--roz-ciemny);
-  outline: none;
-}
-
-.wycena input::placeholder {
+.formularz input::placeholder {
   color: var(--tekst-2);
   opacity: 0.6;
 }
 
-.wycena input:is([type="radio"], [type="checkbox"]) {
-  margin-right: 0.5em;
-  accent-color: var(--roz-ciemny);
-}
-
-/* Rodzaj tłumaczenia, imię i zgoda na całą szerokość */
-.wycena__rodzaj,
-.wycena__szeroko,
-.wycena__zgoda {
+/* Rodzaj tłumaczenia i imię na całą szerokość */
+.formularz__rodzaj,
+.formularz__szeroko {
   grid-column: 1 / -1;
 }
 
-.wycena__rodzaj {
+.formularz__rodzaj {
   display: flex;
   align-items: baseline;
   gap: 1.5rem 2.5rem;
   border: 0;
 }
 
-.wycena__rodzaj legend {
+.formularz__rodzaj legend {
   float: left;
   margin-right: 1rem;
 }
 
-.wycena__rodzaj label {
+.formularz__rodzaj label {
   color: var(--tekst);
   font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
 }
 
-.wycena__zgoda {
-  display: flex;
-  align-items: baseline;
-  max-width: 44rem;
-  line-height: 1.6;
-}
-
-.wycena__zgoda a {
-  border-bottom: 1px solid var(--roz);
-}
-
-/* Przycisk wygląda jak odnośnik */
-.wycena__wyslij {
-  justify-self: start;
-  padding: 0 0 0.3em;
-  border: 0;
-  border-bottom: 1px solid var(--roz);
-  background: none;
-  color: var(--tekst);
-  font-family: var(--serif);
-  font-size: clamp(1.2rem, 1.5vw, 1.8rem);
-  cursor: pointer;
-}
-
-/* Granatowy blok z telefonem i e-mailem biura */
-.wycena__kontakt {
-  position: absolute;
-  top: clamp(8rem, 13vw, 16rem);
-  right: 0;
-  width: clamp(18rem, 30vw, 34rem);
-  padding: var(--pole-pad) var(--pad) var(--pole-pad) clamp(2rem, 3vw, 3.5rem);
-  color: var(--tekst-2);
+.formularz__blok {
   line-height: 1.9;
 }
 
-.wycena__kontakt a {
-  color: var(--tekst);
-  font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+/* Mały laptop: mniejszy napis, żeby e-mail nie wchodził w margines bloku */
+@media (max-width: 68.4rem) {
+  .formularz__blok a {
+    font-size: 1.55vw;
+  }
+}
+
+/* =========================================================================
+   TABLET I TELEFON — dokumenty w dwóch rzędach, formularz bez pola
+   ========================================================================= */
+
+@media (max-width: 60rem) {
+  .dokumenty__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+
+  .dokumenty__lista > li:nth-child(4) > strong {
+    border-left: 0;
+  }
+
+  .formularz {
+    padding-block: 3.5rem;
+  }
+
+  .formularz__pola {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .formularz__rodzaj {
+    flex-wrap: wrap;
+    gap: 0 2rem;
+  }
+
+  .formularz__rodzaj legend {
+    float: none;
+  }
+
+  .formularz__rodzaj label {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  /* Telefon i e-mail: dwa duże pola pod formularzem, jak odnośniki we wstępie */
+  .formularz__blok {
+    margin-top: 3.5rem;
+    padding: 0;
+    background: none;
+    color: var(--granat);
+    font-family: var(--serif);
+    font-size: min(1.5rem, 6.5vw);
+  }
+
+  .formularz__blok br {
+    display: none;
+  }
+
+  .formularz__blok a {
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    padding: 0 min(1.5rem, 5vw);
+    background: var(--papier);
+    color: var(--granat);
+    font-size: min(1.35rem, 4.8vw);
+  }
+
+  .formularz__blok a:first-of-type {
+    margin-top: 0.75rem;
+    background: var(--roz);
+  }
+}
+
+/* =========================================================================
+   TELEFON — wszystko w jednej kolumnie
+   ========================================================================= */
+
+@media (max-width: 48rem) {
+  /* Wstęp: tytuł i zdanie na granacie, odnośniki to dwa duże pola
+     na granicy granatu i kremu */
+  .wstep {
+    --pole: 4rem; /* wysokość jednego pola */
+
+    padding-bottom: 2.5rem;
+  }
+
+  .wstep__pasek {
+    padding-bottom: 0;
+  }
+
+  .wstep__uklad {
+    --tekst-2: var(--jasny-2);
+
+    margin: -1px 0 0; /* bez jasnej szpary pod nagłówkiem */
+    padding: 2rem var(--pad) 0;
+    background: linear-gradient(to top, var(--krem) var(--pole), var(--granat) 0);
+    color: var(--jasny);
+  }
+
+  .wstep__tytul {
+    font-size: min(2.8rem, 11.5vw);
+  }
+
+  .wstep__dol {
+    display: block;
+    margin-top: 1.25rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .wstep__lead {
+    font-size: min(1.1rem, 5.2vw);
+  }
+
+  .wstep__odnosniki {
+    display: block;
+    margin-top: 2.25rem;
+  }
+
+  .wstep__odnosniki .odnosnik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--pole);
+    padding: 0 min(1.5rem, 5vw);
+    background: var(--papier);
+    color: var(--granat);
+    font-size: min(1.25rem, 5.4vw);
+  }
+
+  .wstep__odnosniki .odnosnik:first-child {
+    background: var(--roz);
+  }
+
+  /* Dokumenty: jedna jasna kartka do prawej krawędzi, nazwy na różowych
+     zakładkach, które wystają z jej lewej strony */
+  .dokumenty {
+    padding-bottom: 4rem;
+  }
+
+  .dokumenty__lista {
+    --wystaje: min(1.25rem, 5vw);
+    --wciecie: min(1.5rem, 6vw);
+
+    display: block;
+    margin-right: calc(-1 * var(--pad));
+    margin-left: var(--wystaje);
+    padding: 2rem var(--pad) 2.25rem var(--wciecie);
+    background: var(--papier);
+    text-align: left;
+  }
+
+  .dokumenty__lista > li + li {
+    margin-top: 2rem;
+  }
+
+  .dokumenty__lista > li > strong {
+    width: fit-content;
+    margin-left: calc(-1 * (var(--wystaje) + var(--wciecie)));
+    padding: 0.3rem min(1.25rem, 5vw) 0.35rem calc(var(--wystaje) + var(--wciecie));
+    background: var(--roz);
+    font-size: min(1.3rem, 5.6vw);
+  }
+
+  .dokumenty__lista > li + li > strong {
+    border-left: 0;
+  }
+
+  /* Przykłady w jednym ciągu, rozdzielone kropkami */
+  .dokumenty__lista ul {
+    margin-top: 0.75rem;
+    padding: 0;
+    font-size: min(1rem, 4.8vw);
+    line-height: 1.7;
+  }
+
+  .dokumenty__lista ul li {
+    display: inline;
+  }
+
+  .dokumenty__lista ul li:not(:last-child)::after {
+    content: "\00a0·"; /* kropka nie zaczyna wiersza */
+    color: var(--akcent-tekst);
+  }
+
+  /* Języki: bez pola, bardzo duże nazwy wprost na granacie */
+  .jezyki {
+    padding-block: 3.5rem;
+    text-align: left;
+  }
+
+  .jezyki__pole {
+    --tekst: var(--jasny);
+    --akcent-tekst: var(--roz-jasny);
+
+    padding: 0;
+    background: none;
+  }
+
+  .jezyki__lista {
+    font-size: min(3.6rem, 15.5vw);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .jezyki__lista li {
+    display: block;
+  }
+
+  .jezyki__lista li:not(:last-child)::after {
+    content: none;
+  }
+
+  .jezyki .odnosnik {
+    margin-top: 0.75rem;
+    padding-top: 1.25rem; /* 44 px pod palec */
+    font-size: min(1.1rem, 5vw);
+  }
 }

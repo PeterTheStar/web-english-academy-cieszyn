@@ -8,7 +8,7 @@
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100svh;
   background:
     radial-gradient(ellipse 65% 62% at 50% 46%, rgb(20 27 41 / 0.88) 0%, rgb(20 27 41 / 0.76) 55%, rgb(20 27 41 / 0.4) 100%),
     linear-gradient(180deg, rgb(20 27 41 / 0.5), transparent 20%),
@@ -27,11 +27,8 @@
 }
 
 .hero__nazwa {
-  font-family: var(--serif);
   font-size: clamp(4rem, 7vw, 9.5rem);
-  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.015em;
 }
 
 .hero__haslo {
@@ -84,6 +81,63 @@
   font-weight: 500;
 }
 
+/* Tablet: pasek faktów nie mieści się w jednym wierszu — liczba nad opisem */
+@media (max-width: 67rem) {
+  .hero__fakty li {
+    flex-direction: column;
+    gap: 0.15rem;
+    white-space: normal;
+  }
+}
+
+/* Telefon: jasne zdjęcie u góry przechodzi w granat, tekst niżej,
+   odnośniki jeden pod drugim, fakty w siatce 2 × 2 */
+@media (max-width: 48rem) {
+  .hero {
+    background:
+      linear-gradient(180deg, rgb(20 27 41 / 0.55), transparent 7rem, transparent 24svh, var(--granat) 40svh),
+      url("../img/kamienica.jpg") 50% 0 / max(100%, 63svh) auto no-repeat,
+      var(--granat);
+  }
+
+  .hero__tresc {
+    justify-content: end;
+    padding-top: 24svh;
+  }
+
+  .hero__nazwa {
+    font-size: min(4rem, 17vw);
+  }
+
+  .hero__haslo {
+    text-wrap: balance;
+  }
+
+  .hero__odnosniki {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero__odnosniki .odnosnik {
+    font-size: min(1.4rem, 6.5vw);
+  }
+
+  .hero__fakty {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+    border-top: 0;
+  }
+
+  .hero__fakty li,
+  .hero__fakty li + li {
+    padding: 0;
+    border: 0;
+  }
+}
+
 /* =========================================================================
    OFERTA — cztery kursy w dwóch kolumnach, prawa niżej („schodki”)
    ========================================================================= */
@@ -93,24 +147,13 @@
   background: var(--krem);
 }
 
-.oferta__glowa {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 3rem;
+.oferta .glowa {
   margin-bottom: clamp(3rem, 5vw, 6rem);
 }
 
-.oferta__glowa .tytul {
+.oferta .tytul {
   font-size: clamp(2.6rem, 3.8vw, 5rem);
   line-height: 1.05;
-}
-
-.oferta__lead {
-  max-width: 34ch;
-  color: var(--tekst-2);
-  font-size: clamp(1.05rem, 1.2vw, 1.4rem);
-  line-height: 1.6;
 }
 
 .oferta__kursy {
@@ -146,7 +189,7 @@
   gap: clamp(0.6rem, 0.9vw, 1rem) clamp(1.5rem, 2.5vw, 3rem);
   margin: calc(-1 * clamp(3rem, 5vw, 6rem)) clamp(1.25rem, 1.8vw, 2.25rem) 0 clamp(2.5rem, 5vw, 6.5rem);
   padding: clamp(1.1rem, 1.6vw, 2rem) clamp(1.75rem, 2.6vw, 3.25rem);
-  background: #fbf9f5;
+  background: var(--papier);
 }
 
 .kurs__nazwa {
@@ -182,6 +225,69 @@
   }
 }
 
+/* Tablet: wąskie pole — fakty w jednej kolumnie */
+@media (max-width: 67rem) {
+  .kurs__fakty {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Telefon: kursy jako karty jedna pod drugą — kwadratowe zdjęcie przy nazwie,
+   fakty jednym akapitem rozdzielonym kropką */
+@media (max-width: 48rem) {
+  .oferta__kursy,
+  .oferta__kolumna {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .oferta__kolumna + .oferta__kolumna {
+    padding-top: 0;
+  }
+
+  .kurs {
+    display: grid;
+    grid-template-columns: min(4rem, 18vw) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.9rem 1rem;
+    padding: 1.25rem;
+    background: var(--papier);
+  }
+
+  .kurs__zdjecie {
+    aspect-ratio: 1;
+  }
+
+  .kurs__opis {
+    display: contents;
+  }
+
+  .kurs__nazwa {
+    grid-column: 2;
+    font-size: min(1.4rem, 6vw);
+  }
+
+  .kurs__opis .odnosnik {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .kurs__fakty {
+    grid-column: 1 / -1;
+    display: block;
+    line-height: 1.6;
+    white-space: normal;
+  }
+
+  .kurs__fakty li {
+    display: inline;
+  }
+
+  .kurs__fakty li + li::before {
+    content: " · ";
+  }
+}
+
 /* =========================================================================
    JAK ZACZĄĆ — zdjęcie Rynku, pod nim granat, kremowe pole przesunięte w prawo
    ========================================================================= */
@@ -202,7 +308,7 @@
   position: relative;
   margin: calc(-1 * clamp(9rem, 14vw, 18rem)) calc(var(--pad) + clamp(1rem, 1.8vw, 2.25rem)) 0 calc(var(--pad) + clamp(5rem, 14vw, 18rem));
   padding: clamp(2.25rem, 3.2vw, 4rem) clamp(2.25rem, 3.5vw, 4.5rem);
-  background: #f6f2ec;
+  background: var(--jasny);
 }
 
 .start__gora {
@@ -255,7 +361,7 @@
   display: grid;
   grid-template-columns: 2em minmax(0, 1fr);
   color: var(--tekst-2);
-  font-size: clamp(0.95rem, 1.05vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
   line-height: 1.45;
 }
 
@@ -276,6 +382,48 @@
 .start__kroki b {
   color: var(--tekst);
   font-weight: 400;
+}
+
+/* Telefon: kremowe pole tylko z tytułem i telefonem, kroki pod nim na granacie */
+@media (max-width: 48rem) {
+  .start__foto {
+    height: 15rem;
+  }
+
+  .start__pole {
+    margin: -5rem var(--pad) 0 calc(var(--pad) + 1.25rem);
+    padding: 0;
+    background: none;
+  }
+
+  .start__gora {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.75rem min(1.5rem, 5vw) 2rem;
+    border-bottom: 0;
+    background: var(--jasny);
+  }
+
+  .start__gora .tytul,
+  .start__tel {
+    font-size: min(2.2rem, 9.5vw);
+  }
+
+  .start__kontakt {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .start__kroki {
+    --tekst: var(--jasny);
+    --tekst-2: var(--jasny-2);
+    --akcent-tekst: var(--roz-jasny);
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    margin-top: 2rem;
+    padding-inline: min(1.5rem, 5vw);
+  }
 }
 
 /* =========================================================================
@@ -313,7 +461,7 @@
 .opinie__zrodlo {
   margin: 0.5rem 0 clamp(0.9rem, 1.3vw, 1.5rem);
   color: var(--tekst-2);
-  font-size: clamp(0.95rem, 1.05vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
 }
 
 .opinie__cytaty {
@@ -359,4 +507,58 @@
 
 .opinie figcaption::before {
   content: "— ";
+}
+
+/* Telefon: wszystko w jednej kolumnie — wielkie 4,8 obok gwiazdek i źródła,
+   cytaty jeden pod drugim, wcięte na szerokość wiszącego cudzysłowu */
+@media (max-width: 48rem) {
+  .opinie {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+    padding-block: 3.5rem 4rem;
+  }
+
+  .opinie__glowa {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: 1.25rem;
+  }
+
+  .opinie__glowa > * {
+    grid-column: 1 / -1;
+  }
+
+  .opinie__glowa > p:not(.opinie__zrodlo) {
+    display: contents;
+  }
+
+  .opinie__liczba {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+
+  .opinie__gwiazdki,
+  .opinie__zrodlo {
+    grid-column: 2;
+  }
+
+  .opinie__zrodlo {
+    margin: 0.25rem 0 0.4rem;
+  }
+
+  .opinie__glowa .odnosnik {
+    justify-self: start;
+    margin-top: 1.25rem;
+  }
+
+  .opinie__cytaty {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    padding: 0 0 0 2.4rem;
+  }
+
+  .opinie__cytaty figure:nth-child(even) {
+    transform: none;
+  }
 }

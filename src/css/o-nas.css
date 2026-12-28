@@ -2,11 +2,21 @@
    i stopka są w css/wspolne.css (dołączany wcześniej). */
 
 :root {
-  /* Zdjęcie Rynku przypięte do okna, przyciemnienie i cień jasnego
-     tekstu na nim */
-  --rynek: url("../img/kamienica.jpg") center / cover fixed;
+  /* Przyciemnienie zdjęcia Rynku i cień jasnego tekstu na nim */
   --przyciemnienie: rgb(20 27 41 / 0.45);
   --cien: 0 0 10px rgb(20 27 41 / 0.5), 0 2px 28px rgb(20 27 41 / 0.8);
+}
+
+/* Stałe zdjęcie Rynku pod całą stroną; sekcje przewijają się po nim.
+   Osobna warstwa, bo background-attachment: fixed nie działa na iPhonie
+   i iPadzie; lvh: zdjęcie nie skacze przy chowaniu paska adresu */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100lvh;
+  background: url("../img/kamienica.jpg") center / cover;
 }
 
 /* =========================================================================
@@ -14,14 +24,8 @@
    tytuł | zdanie i odnośniki, na dnie pola kremowy pas czterech faktów
    ========================================================================= */
 
-.wstep {
-  background: var(--krem);
-}
-
-/* Stałe tło: zdjęcie przypięte do okna, pole przewija się po nim */
 .wstep__scena {
-  padding: 24vh var(--pad) 16vh clamp(6rem, 16vw, 20rem);
-  background: var(--rynek);
+  padding: 24svh var(--pad) 16svh clamp(6rem, 16vw, 20rem);
 }
 
 .wstep__pole {
@@ -36,17 +40,14 @@
 }
 
 .wstep__tytul {
-  font-family: var(--serif);
   font-size: clamp(3.2rem, 5.2vw, 7rem);
-  font-weight: 400;
   line-height: 1.02;
-  letter-spacing: -0.015em;
 }
 
 .wstep__lead {
   max-width: 36ch;
   color: var(--tekst-2);
-  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
   line-height: 1.6;
 }
 
@@ -91,11 +92,9 @@
   display: grid;
   justify-items: center;
   gap: clamp(1.5rem, 2.5vw, 3rem);
-  padding: clamp(2rem, 4vw, 5rem) var(--pad) 16vh;
+  padding: clamp(2rem, 4vw, 5rem) var(--pad) 16svh;
   /* Przyciemnienie narasta od góry sekcji, więc nie ma szwu ze wstępem */
-  background:
-    linear-gradient(rgb(20 27 41 / 0), var(--przyciemnienie) 10rem),
-    var(--rynek);
+  background: linear-gradient(rgb(20 27 41 / 0), var(--przyciemnienie) 10rem);
 }
 
 /* Nagłówek wprost na zdjęciu: tytuł i zdanie z „4×”, jasne, z miękkim
@@ -175,13 +174,10 @@
    wyśrodkowany jasny nagłówek, pod nim rząd czterech bloków
    ========================================================================= */
 
-/* Tło, nagłówek i rząd czterech bloków — wspólne z lektorami */
 .atuty,
 .lektorzy {
   padding: clamp(5.5rem, 8vw, 10rem) var(--pad);
-  background:
-    linear-gradient(var(--przyciemnienie), var(--przyciemnienie)),
-    var(--rynek);
+  background: var(--przyciemnienie);
 }
 
 .atuty .tytul,
@@ -221,7 +217,6 @@
   line-height: 1.55;
 }
 
-/* Lektorzy: na razie jasne pole „wkrótce”; style kart gotowe na dane */
 .lektorzy .lead {
   margin: clamp(1rem, 1.5vw, 1.75rem) auto 0;
   color: var(--jasny);
@@ -245,7 +240,7 @@
    jasnym bloku */
 .lektor {
   --tekst: var(--granat);
-  --tekst-2: rgb(27 36 53 / 0.7);
+  --tekst-2: var(--granat-2);
   --akcent-tekst: var(--roz-ciemny);
 
   background: var(--papier);
@@ -284,4 +279,246 @@
   color: var(--tekst-2);
   font-size: clamp(0.95rem, 1.05vw, 1.2rem);
   line-height: 1.55;
+}
+
+/* =========================================================================
+   WĄSKI TABLET — odnośniki mieszczą się w polu, fakty i bloki po dwa
+   ========================================================================= */
+
+@media (max-width: 54rem) {
+  .wstep__odnosniki {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .wstep__fakty,
+  .atuty__lista,
+  .lektorzy__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================================
+   TELEFON — wszystko w jednej kolumnie, pasy i pola na stałym zdjęciu
+   ========================================================================= */
+
+@media (max-width: 48rem) {
+  /* W kadrze kamienica z czerwonym dachem, nie samo niebo */
+  body::before {
+    background-position: 18% 50%;
+  }
+
+  /* --- Wspólne --- */
+  .wstep__pole,
+  .metody__lista,
+  .atuty__lista,
+  .lektorzy__lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .wstep__lead,
+  .metoda__opis,
+  .lektorzy .lead {
+    font-size: min(1.1rem, 5.2vw);
+  }
+
+  /* Pasy stykają się z zakładką, inaczej prześwituje między nimi zdjęcie */
+  .wstep__tekst,
+  .atut + .atut,
+  .lektorzy__wkrotce {
+    margin-top: -1px;
+  }
+
+  /* --- Wstęp: tekst na jasnym pasie, okno na Rynek, fakty na kremie --- */
+  .wstep__scena {
+    padding: 0 0 16svh;
+  }
+
+  .wstep__pole {
+    padding: 0;
+    background: none;
+  }
+
+  .wstep__tytul,
+  .wstep__tekst {
+    padding: 2.25rem var(--pad) 0;
+    background: var(--papier);
+  }
+
+  .wstep__tytul {
+    font-size: min(3.4rem, 15vw);
+  }
+
+  .wstep__tekst {
+    padding-block: 1rem 2.25rem;
+  }
+
+  .wstep__odnosniki {
+    gap: 0 1.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .wstep__odnosniki .odnosnik {
+    padding-top: 0.75rem; /* 44 px pod palec */
+    font-size: min(1.1rem, 5vw);
+  }
+
+  .wstep__fakty {
+    gap: 1.5rem min(1rem, 4vw);
+    margin: 46svh 0 0; /* wysokość okna */
+    padding: 2.25rem var(--pad);
+  }
+
+  .wstep__fakty li {
+    font-size: min(1rem, 4.2vw);
+  }
+
+  .wstep__fakty strong {
+    font-size: min(1.4rem, 5.6vw);
+  }
+
+  /* --- Metody: jasne pole od lewej, granatowe od prawej zachodzi na nie --- */
+  .metody {
+    gap: 2rem;
+    padding: 2rem 0 16svh;
+  }
+
+  .metody__glowa {
+    margin: 0;
+    padding: 0 var(--pad);
+  }
+
+  .metody__liczba {
+    font-size: min(1.2rem, 5.6vw);
+  }
+
+  .metody__lista {
+    --wciecie: min(2.25rem, 9vw);
+
+    width: 100%;
+  }
+
+  .metoda {
+    margin-right: var(--wciecie);
+    padding: 2.25rem var(--pad) 4.5rem;
+  }
+
+  .metoda + .metoda {
+    --tekst-2: rgb(244 241 236 / 0.8);
+    --akcent-tekst: var(--roz-jasny);
+
+    margin: -2.25rem 0 0 var(--wciecie);
+    padding: 2.25rem var(--pad) 2.25rem min(1.75rem, 7vw);
+    background: var(--granat);
+    color: var(--jasny);
+  }
+
+  .metoda__nazwa {
+    font-size: min(1.8rem, 7.6vw);
+  }
+
+  .metoda__punkty {
+    font-size: min(1rem, 4.8vw);
+  }
+
+  .metoda__punkty li {
+    padding: 0.5rem 0;
+  }
+
+  /* --- Dlaczego warto: cztery kolorowe pasy --- */
+  .atuty {
+    padding: 3rem 0 5rem;
+  }
+
+  .atuty .tytul {
+    margin-bottom: 2.5rem;
+    padding: 0 var(--pad);
+  }
+
+  .atut {
+    --tekst-2: rgb(27 36 53 / 0.75);
+
+    padding: 2rem var(--pad);
+    background: var(--papier);
+    color: var(--granat);
+  }
+
+  .atut:nth-child(2) {
+    background: var(--roz-jasny);
+  }
+
+  .atut:nth-child(3) {
+    background: var(--krem-ciemny);
+  }
+
+  .atut:nth-child(4) {
+    --tekst-2: var(--jasny-2);
+
+    background: var(--granat);
+    color: var(--jasny);
+  }
+
+  .atut__nazwa {
+    font-size: min(1.5rem, 6.6vw);
+    text-wrap: balance;
+  }
+
+  .atut__opis {
+    margin-top: 0.6rem;
+    font-size: min(1.05rem, 5vw);
+    text-wrap: pretty;
+  }
+
+  /* --- Lektorzy: nagłówek i zapowiedź na jednym jasnym pasie --- */
+  .lektorzy {
+    padding: 14svh 0 16svh;
+  }
+
+  .lektorzy__glowa {
+    margin: 0;
+    padding: 2.75rem var(--pad) 0;
+    background: var(--papier);
+    color: var(--granat);
+    text-shadow: none;
+  }
+
+  .lektorzy .lead {
+    color: rgb(27 36 53 / 0.75);
+    text-wrap: balance;
+  }
+
+  .lektorzy__wkrotce {
+    max-width: none;
+    padding: 1.5rem var(--pad) 2.75rem;
+    color: var(--roz-ciemny);
+    font-size: min(1.25rem, 5.8vw);
+    text-wrap: pretty;
+  }
+
+  /* Później: karty pod pasem, zdjęcie obok tekstu */
+  .lektorzy__glowa:has(+ .lektorzy__lista) {
+    padding-bottom: 2.75rem;
+  }
+
+  .lektorzy__lista {
+    gap: 1rem;
+    padding: 1rem var(--pad) 0;
+  }
+
+  .lektor {
+    display: grid;
+    grid-template-columns: min(7rem, 28vw) minmax(0, 1fr);
+  }
+
+  .lektor__foto {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .lektor__tekst {
+    padding: 1.25rem min(1.25rem, 5vw);
+  }
 }

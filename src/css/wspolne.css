@@ -1,6 +1,7 @@
 /* English Academy Cieszyn — style wspólne dla wszystkich stron: fonty,
-   reset, kolory, elementy wspólne, nagłówek z menu i stopka. Po nim każda
-   strona dołącza swój plik z sekcjami (np. css/cennik.css). */
+   reset, kolory, elementy wspólne, nagłówek z menu, wejście na stronę,
+   formularz i stopka. Po nim każda strona dołącza swój plik z sekcjami
+   (np. css/cennik.css). */
 
 /* =========================================================================
    FONTY — Lora (nagłówki), Nunito (tekst); latin + latin-ext
@@ -39,7 +40,7 @@
 }
 
 /* =========================================================================
-   RESET
+   RESET I PODSTAWY
    ========================================================================= */
 
 *,
@@ -63,8 +64,11 @@ html {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100svh; /* svh: wysokość nie skacze przy chowaniu paska adresu */
   line-height: 1.5;
+  background: var(--granat);
+  color: var(--tekst);
+  font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -106,32 +110,43 @@ ol {
 
 :root {
   --granat: #1b2435;
+  --granat-2: rgb(27 36 53 / 0.7); /* drugorzędny tekst na jasnym */
   --granat-gleboki: #141b29;
   --krem: #f1ece4;
   --jasny: #f4f1ec;
+  --jasny-2: rgb(244 241 236 / 0.75); /* drugorzędny tekst na ciemnym */
   --roz: #e8b7b5;
   --roz-jasny: #f2cbc9;
+  --roz-blady: #f3dad6;
   --roz-ciemny: #9c4b48;
   --krem-ciemny: #e6ddd0;
   --papier: #fbf9f5; /* jasne pola na kremie i granacie */
 
   --serif: "Lora", Georgia, serif;
   --sans: "Nunito", system-ui, sans-serif;
-  --pad: clamp(2rem, 4.5vw, 6rem);
+  --pad: clamp(1.25rem, 4.5vw, 6rem); /* 20 px na telefonie; od ~710 px bez zmian */
   --pole-pad: clamp(2.5rem, 4vw, 4.5rem);
   --zakladka: clamp(6rem, 10vw, 12rem);
+  --tempo: 0.25s; /* czas najechania i otwierania menu */
 
   /* Sekcje jasne (domyślnie) */
   --tekst: var(--granat);
-  --tekst-2: rgb(27 36 53 / 0.7);
+  --tekst-2: var(--granat-2);
   --linia: rgb(27 36 53 / 0.15);
   --akcent-tekst: var(--roz-ciemny);
+}
+
+/* Bez ruchu, gdy ktoś ograniczył animacje w systemie */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tempo: 0s;
+  }
 }
 
 /* Sekcje i bloki ciemne */
 .ciemne {
   --tekst: var(--jasny);
-  --tekst-2: rgb(244 241 236 / 0.75);
+  --tekst-2: var(--jasny-2);
   --linia: rgb(244 241 236 / 0.18);
   --akcent-tekst: var(--roz-jasny);
 
@@ -139,14 +154,58 @@ ol {
   color: var(--tekst);
 }
 
-body {
-  background: var(--granat);
+/* Jasne pola w sekcjach ciemnych */
+.jasne {
+  --tekst: var(--granat);
+  --tekst-2: var(--granat-2);
+  --linia: rgb(27 36 53 / 0.15);
+  --akcent-tekst: var(--roz-ciemny);
+
+  background: var(--papier);
   color: var(--tekst);
-  font-family: var(--sans);
 }
 
-a:hover {
+a:hover,
+.formularz__wyslij:hover {
   color: var(--akcent-tekst);
+}
+
+a,
+button {
+  transition: var(--tempo) ease;
+  transition-property: color, background-color, background-size;
+}
+
+/* Odnośniki z kreską: na bladej różowej rysuje się od lewej wyraźniejsza */
+.odnosnik,
+.formularz__wyslij,
+.formularz__zgoda a,
+.polityka__tekst a,
+.stopka__kolumny a {
+  background:
+    linear-gradient(var(--akcent-tekst) 0 0) 0 100% / var(--kreska, 0) 2px no-repeat,
+    linear-gradient(var(--blada, var(--roz)) 0 0) 0 100% / 100% 1px no-repeat;
+}
+
+/* Długość kreski: pełna po dotknięciu, z klawiatury i po najechaniu myszą
+   (hover tylko dla myszy, bo na telefonie zostaje po dotknięciu) */
+:is(a, button):is(:active, :focus-visible) {
+  --kreska: 100%;
+}
+
+@media (hover: hover) {
+  :is(a, button):hover {
+    --kreska: 100%;
+  }
+}
+
+/* Tytuł strony; na kursach i w O nas większy */
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 4vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
 }
 
 /* Nagłówek sekcji */
@@ -165,6 +224,19 @@ a:hover {
   justify-content: space-between;
   gap: 3rem;
   margin-bottom: clamp(3rem, 4.5vw, 5.5rem);
+}
+
+/* Na telefonie tytuł mniejszy, opis pod nim */
+@media (max-width: 48rem) {
+  .tytul {
+    font-size: min(2.4rem, 10.5vw);
+  }
+
+  .glowa {
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+  }
 }
 
 /* Opis pod tytułem lub obok niego */
@@ -189,14 +261,13 @@ a:hover {
 .odnosnik {
   display: inline-block;
   padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--roz);
   font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
   white-space: nowrap;
 }
 
 /* =========================================================================
-   NAGŁÓWEK STRONY — logo, menu, Facebook
+   NAGŁÓWEK STRONY — logo, menu, Facebook (na telefonie przycisk „Menu”)
    ========================================================================= */
 
 .naglowek {
@@ -218,6 +289,7 @@ a:hover {
   font-family: var(--serif);
   font-size: clamp(1.2rem, 1.4vw, 1.65rem);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .naglowek__marka img {
@@ -233,6 +305,13 @@ a:hover {
   font-weight: 600;
 }
 
+/* Na tablecie ciaśniej, żeby menu zmieściło się obok nazwy szkoły */
+@media (max-width: 56rem) {
+  .naglowek__menu {
+    gap: 1rem;
+  }
+}
+
 .naglowek__menu a,
 .naglowek__rozwin {
   display: inline-flex;
@@ -240,7 +319,7 @@ a:hover {
   gap: 0.3em;
   padding: 0.35em 0;
   border: 0;
-  border-bottom: 1px solid transparent;
+  background: linear-gradient(var(--roz) 0 0) 0 100% / var(--kreska, 0) 1px no-repeat;
   color: var(--tekst-2);
 }
 
@@ -249,19 +328,20 @@ a:hover {
 .naglowek__menu a[aria-current="page"],
 .naglowek__kursy:hover .naglowek__rozwin,
 .naglowek__kursy:has([aria-current="page"]) .naglowek__rozwin {
+  --kreska: 100%;
+
   color: var(--tekst);
-  border-color: var(--roz);
 }
 
-/* Kursy językowe: lista czterech kursów, rozwija się po najechaniu
-   albo kliknięciu (przycisk dostaje fokus) */
+/* Kursy językowe: lista czterech kursów, rozwija się jak roleta po
+   najechaniu albo kliknięciu (przycisk dostaje fokus) */
 .naglowek__kursy {
   position: relative;
 }
 
 .naglowek__rozwin {
-  background: none;
   font: inherit;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -270,21 +350,26 @@ a:hover {
   top: 100%;
   left: -1.25rem;
   z-index: 10;
-  display: none;
+  visibility: hidden;
+  clip-path: inset(0 0 100%);
+  pointer-events: none; /* zwijająca się lista nie otwiera się od nowa */
   padding: 0.4rem 0;
-  background: rgb(20 27 41 / 0.82); /* prześwituje jak bloki „Dlaczego warto” w o-nas */
+  background: rgb(20 27 41 / 0.95); /* prawie pełne, żeby treść pod listą nie przeszkadzała */
   white-space: nowrap;
+  transition: var(--tempo) ease;
+  transition-property: visibility, clip-path;
 }
 
-.naglowek__kursy:hover .naglowek__lista,
-.naglowek__kursy:focus-within .naglowek__lista {
-  display: block;
+.naglowek__kursy:is(:hover, :focus-within) .naglowek__lista {
+  visibility: visible;
+  clip-path: inset(0);
+  pointer-events: auto;
 }
 
 .naglowek__lista a {
   display: block;
   padding: 0.45em 1.25rem;
-  border: 0;
+  background: none;
 }
 
 .naglowek__lista a:hover,
@@ -298,6 +383,11 @@ a:hover {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
+  transition: transform var(--tempo) ease;
+}
+
+.naglowek__kursy:is(:hover, :focus-within) .naglowek__strzalka {
+  transform: rotate(180deg);
 }
 
 .naglowek__fb {
@@ -310,6 +400,383 @@ a:hover {
   fill: currentColor;
 }
 
+/* Menu jest okienkiem popover (otwiera je przycisk „Menu” na telefonie);
+   na szerszym ekranie zawsze widoczne, bez wyglądu okienka */
+.naglowek nav {
+  display: block;
+  position: static;
+  width: auto; /* bez tego otwarte menu na telefonie byłoby wąskie */
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.naglowek__przycisk,
+.naglowek__kontakt {
+  display: none;
+}
+
+/* =========================================================================
+   NAGŁÓWEK NA TELEFONIE — przycisk „Menu” rozwija jasny pas pod nagłówkiem
+   ========================================================================= */
+
+@media (max-width: 48rem) {
+  .naglowek {
+    gap: 1rem;
+  }
+
+  /* Gdy brakuje miejsca (wąski ekran, powiększona czcionka), nazwa łamie się
+     na dwie linie; mieszczą się w wysokości logo */
+  .naglowek__marka {
+    font-size: min(1.2rem, 7vw);
+    line-height: 1.05;
+    white-space: normal;
+  }
+
+  .naglowek__marka img {
+    flex: none;
+  }
+
+  .naglowek__fb {
+    display: none;
+  }
+
+  .naglowek__przycisk {
+    display: block;
+    min-height: 2.75rem; /* 44 px pod palec */
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--tekst);
+    font: 600 1rem/1 var(--sans);
+    cursor: pointer;
+  }
+
+  .naglowek nav:not(:popover-open) {
+    display: none;
+  }
+
+  /* Pas pod nagłówkiem (4.95rem = wysokość nagłówka na telefonie);
+     na niskim ekranie przewija się. Zamknięty jest zwinięty do góry */
+  .naglowek nav {
+    --tekst: var(--granat);
+    --tekst-2: var(--granat-2);
+    --akcent-tekst: var(--roz-ciemny);
+
+    position: fixed;
+    inset: 4.95rem 0 auto;
+    max-height: calc(100dvh - 4.95rem);
+    overflow-y: auto;
+    padding: 0.75rem 0 1rem;
+    background: var(--papier);
+    clip-path: inset(0 0 100%);
+  }
+
+  /* Przyciemnia stronę pod pasem, nagłówek zostaje jasny */
+  .naglowek nav::backdrop {
+    background: linear-gradient(transparent 4.95rem, rgb(20 27 41 / 0.4) 0);
+    opacity: 0;
+  }
+
+  /* display i overlay: pas zostaje na wierzchu, aż się zwinie */
+  .naglowek nav,
+  .naglowek nav::backdrop {
+    transition: var(--tempo) ease allow-discrete;
+    transition-property: display, overlay, clip-path, opacity;
+  }
+
+  .naglowek nav:popover-open {
+    clip-path: inset(0);
+  }
+
+  .naglowek nav:popover-open::backdrop {
+    opacity: 1;
+  }
+
+  /* Stan, od którego pas zaczyna się rozwijać */
+  @starting-style {
+    .naglowek nav:popover-open {
+      clip-path: inset(0 0 100%);
+    }
+
+    .naglowek nav:popover-open::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .naglowek__menu {
+    display: block;
+    font-size: 1.05rem;
+  }
+
+  /* Wiersze na całą szerokość pasa, tekst przy marginesie strony */
+  .naglowek__menu a,
+  .naglowek__rozwin {
+    display: flex;
+    min-height: 2.75rem;
+    padding: 0 var(--pad);
+    background: none;
+    color: var(--tekst);
+  }
+
+  /* „Kursy językowe” to tu tylko podpis nad zawsze rozwiniętą listą */
+  .naglowek__rozwin,
+  .naglowek__kursy:hover .naglowek__rozwin,
+  .naglowek__kursy:has([aria-current="page"]) .naglowek__rozwin {
+    width: 100%;
+    color: var(--tekst-2);
+    font-size: 0.9em;
+    pointer-events: none;
+  }
+
+  .naglowek__strzalka {
+    display: none;
+  }
+
+  .naglowek__kursy {
+    margin-bottom: 0.5rem;
+  }
+
+  .naglowek__lista {
+    position: static;
+    visibility: inherit;
+    clip-path: none;
+    pointer-events: auto;
+    padding: 0;
+    background: none;
+    white-space: normal;
+  }
+
+  .naglowek__lista a {
+    padding-left: calc(var(--pad) + 1rem);
+    font-weight: 400;
+  }
+
+  /* Bieżąca strona na kremowym pasku */
+  .naglowek__menu a[aria-current="page"] {
+    background: var(--krem-ciemny);
+    font-weight: 700;
+  }
+
+  .naglowek__kontakt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 0.5rem;
+    padding: 0 var(--pad);
+  }
+
+  .naglowek__kontakt a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--tekst-2);
+  }
+}
+
+/* =========================================================================
+   WEJŚCIE NA STRONĘ — poprzednia strona przenika w nową, a teksty hero
+   i wstępów podstron kolejno podnoszą się na miejsce; bez ruchu, gdy ktoś
+   ograniczył animacje w systemie
+   ========================================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Przenikanie robi sama przeglądarka (0,25 s); starsze otwierają stronę
+     zwyczajnie */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .hero__nazwa,
+  .hero__haslo,
+  .hero__odnosniki,
+  .wstep__tytul,
+  .wstep__lead,
+  .wstep__odnosniki,
+  .wstep__tekst > .odnosnik,
+  :is(.hero__fakty, .wstep__fakty, .wstep__ceny, .wstep__dane) li,
+  .wstep__przypis {
+    animation: podniesienie 0.6s ease-out calc(var(--kolej, 0) * 0.12s) backwards;
+  }
+
+  .hero__haslo,
+  .wstep__lead {
+    --kolej: 1;
+  }
+
+  .hero__odnosniki,
+  .wstep__odnosniki,
+  .wstep__tekst > .odnosnik {
+    --kolej: 2;
+  }
+
+  .hero__fakty,
+  .wstep__fakty,
+  .wstep__ceny,
+  .wstep__dane,
+  .wstep__przypis {
+    --kolej: 3;
+  }
+}
+
+@keyframes podniesienie {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* =========================================================================
+   FORMULARZ (kontakt, tłumaczenia) — pola na jasnej karcie, granatowy blok
+   nachodzi na jej prawy róg
+   ========================================================================= */
+
+.formularz {
+  position: relative;
+  padding: clamp(5rem, 8vw, 9rem) var(--pad);
+  background: var(--krem);
+}
+
+.formularz__karta {
+  margin-right: clamp(10rem, 22vw, 30rem);
+  padding: var(--pole-pad);
+  background: var(--papier);
+}
+
+/* Pola: mały podpis, pod nim wpis na cienkiej linii; w wybranym polu
+   rysuje się na niej kreska */
+.formularz__pola {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 2.5vw, 2.5rem) clamp(2rem, 3vw, 3.5rem);
+  margin-top: clamp(2rem, 3vw, 3rem);
+  padding-top: clamp(2rem, 3vw, 3rem);
+  border-top: 1px solid var(--roz);
+}
+
+.formularz :is(label, legend) {
+  color: var(--tekst-2);
+  font-size: 0.95rem;
+}
+
+.formularz :is(input:not([type="radio"], [type="checkbox"]), select) {
+  width: 100%;
+  padding: 0.5em 0;
+  border: 0;
+  border-bottom: 1px solid var(--linia);
+  border-radius: 0;
+  background:
+    linear-gradient(var(--roz-ciemny) 0 0) 0 100% / 0 2px no-repeat,
+    var(--strzalka, none) right center / 1em no-repeat;
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
+  line-height: 1.5; /* pole ma co najmniej 44 px pod palec */
+  transition: background-size var(--tempo) ease;
+}
+
+.formularz :is(input:not([type="radio"], [type="checkbox"]), select):focus {
+  background-size: 100% 2px, 1em;
+  outline: none;
+}
+
+/* Lista: własna strzałka zamiast systemowej */
+.formularz select {
+  --strzalka: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239c4b48' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Kółka i pole zgody: systemowe, z ramką :focus-visible */
+.formularz input:is([type="radio"], [type="checkbox"]) {
+  margin-right: 0.5em;
+  accent-color: var(--roz-ciemny);
+}
+
+.formularz__zgoda {
+  display: flex;
+  align-items: baseline;
+  grid-column: 1 / -1;
+  max-width: 44rem;
+  line-height: 1.6;
+}
+
+/* Przycisk wygląda jak odnośnik */
+.formularz__wyslij {
+  justify-self: start;
+  padding: 0 0 0.3em;
+  border: 0;
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+  cursor: pointer;
+}
+
+/* Granatowy blok na prawym rogu karty */
+.formularz__blok {
+  position: absolute;
+  top: clamp(8rem, 13vw, 16rem);
+  right: 0;
+  width: clamp(18rem, 30vw, 34rem);
+  padding: var(--pole-pad) var(--pad) var(--pole-pad) clamp(2rem, 3vw, 3.5rem);
+  color: var(--tekst-2);
+  line-height: 1.7;
+}
+
+.formularz__blok a {
+  color: var(--tekst);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.3vw, 1.55rem);
+}
+
+.formularz__blok a:hover {
+  color: var(--akcent-tekst);
+}
+
+/* Telefon i tablet (do 60rem, bo wyżej blok nie zasłania pól):
+   formularz wprost na kremie, blok pod nim */
+@media (max-width: 60rem) {
+  .formularz__karta {
+    margin-right: 0;
+    padding: 0;
+    background: none;
+  }
+
+  /* Dwie kolumny pól tylko wtedy, gdy się mieszczą */
+  .formularz__pola {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.5rem 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+  }
+
+  /* Kółka, pole zgody i przycisk większe pod palec */
+  .formularz input:is([type="radio"], [type="checkbox"]) {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-right: 0.75rem;
+  }
+
+  .formularz__zgoda {
+    align-items: start;
+  }
+
+  .formularz__wyslij {
+    min-height: 2.75rem;
+    font-size: min(1.35rem, 6vw);
+  }
+
+  .formularz__blok {
+    position: static;
+    width: auto;
+  }
+}
 
 /* =========================================================================
    STOPKA — trzy kolumny i logo, na dole prawa
@@ -338,6 +805,8 @@ a:hover {
 }
 
 .stopka__kolumny a {
+  --blada: transparent;
+
   color: var(--tekst);
 }
 
@@ -383,4 +852,39 @@ a:hover {
 
 .stopka__dol a {
   border-bottom: 1px solid var(--linia);
+}
+
+/* Stopka na telefonie i wąskim tablecie (do 56rem, bo wyżej logo
+   nachodzi na kolumny): logo nad kolumnami, Oferta i Informacje obok
+   siebie, gdy się mieszczą, Kontakt pod nimi; większe odstępy między
+   odnośnikami pod palec */
+@media (max-width: 56rem) {
+  .stopka__gora {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .stopka__marka {
+    grid-row: 1;
+  }
+
+  .stopka__kolumny {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .stopka__kolumny > div {
+    flex: 1 1 7rem;
+  }
+
+  .stopka__kolumny > :last-child {
+    flex-basis: 100%;
+    font-size: min(1em, 5.25vw); /* e-mail mieści się też przy powiększonej czcionce */
+  }
+
+  .stopka__kolumny a {
+    display: inline-block;
+    padding: 0.3rem 0;
+  }
 }
