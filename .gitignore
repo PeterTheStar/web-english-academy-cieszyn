@@ -3,3 +3,7 @@ src/lab/
 
 # Ustawienia Claude Code (podgląd, ścieżki lokalne)
 .claude/
+
+# Cloudflare: lokalne klucze i pliki robocze
+.dev.vars*
+.wrangler/

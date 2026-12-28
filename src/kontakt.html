@@ -10,6 +10,8 @@
 
   <link rel="stylesheet" href="css/wspolne.css">
   <link rel="stylesheet" href="css/kontakt.css">
+  <script src="js/formularze.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body>
@@ -78,7 +80,8 @@
   <section class="formularz" id="zapis" aria-labelledby="zapis-tytul">
     <div class="formularz__karta">
       <h2 class="tytul" id="zapis-tytul">Zapisz się na <em>dwie darmowe lekcje</em></h2>
-      <form class="formularz__pola" action="/api/formularz" method="post" data-formularz="zapis">
+      <form class="formularz__pola" action="/api/formularz" method="post">
+        <input type="hidden" name="formularz" value="zapis">
         <div>
           <label for="zapis-jezyk">Język</label>
           <select id="zapis-jezyk" name="jezyk" required>
@@ -92,11 +95,12 @@
         </div>
         <div>
           <label for="zapis-imie">Imię</label>
-          <input type="text" id="zapis-imie" name="imie" autocomplete="given-name">
+          <input type="text" id="zapis-imie" name="imie" autocomplete="given-name" required>
         </div>
         <div>
           <label for="zapis-telefon">Telefon</label>
           <input type="tel" id="zapis-telefon" name="telefon" autocomplete="tel">
+          <small class="formularz__uwaga">Numer spoza Polski podaj z&nbsp;kierunkowym, np.&nbsp;+420.</small>
         </div>
         <div>
           <label for="zapis-email">lub e-mail</label>
@@ -106,9 +110,28 @@
           <input type="checkbox" name="zgoda" value="tak" required>
           <span>Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zgłoszenie. <a href="polityka-prywatnosci.html">Polityka prywatności</a></span>
         </label>
-        <button class="formularz__wyslij" type="submit">Zapisz się <span aria-hidden="true">→</span></button>
+        <div class="formularz__koniec">
+          <!-- Turnstile (antyspam), klucz jawny z panelu Cloudflare -->
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHGZCA6PzPB8XFB_" data-appearance="interaction-only"></div>
+          <button class="formularz__wyslij" type="submit">Zapisz się <span aria-hidden="true">→</span></button>
+          <p class="formularz__stan" role="status"></p>
+        </div>
       </form>
     </div>
+    <template id="dzieki">
+      <div class="formularz__dzieki">
+        <div>
+          <h2 class="tytul" id="zapis-tytul" tabindex="-1">Dziękujemy!</h2>
+          <p class="lead">Mamy Twoje zgłoszenie. Sprawdź, czy wszystko się zgadza. Jeśli nie, zadzwoń do&nbsp;nas.</p>
+        </div>
+        <dl>
+          <div><dt>Imię</dt><dd data-pole="imie"></dd></div>
+          <div><dt>Język</dt><dd data-pole="jezyk"></dd></div>
+          <div><dt>Telefon</dt><dd data-pole="telefon"></dd></div>
+          <div><dt>E-mail</dt><dd data-pole="email"></dd></div>
+        </dl>
+      </div>
+    </template>
     <div class="formularz__blok ciemne">
       <p class="formularz__duzy">Odezwiemy się najpóźniej następnego dnia roboczego.</p>
       <p>Nie chcesz czekać? Zadzwoń:<br><a href="tel:+48338510326">33&nbsp;851&nbsp;03&nbsp;26</a></p>

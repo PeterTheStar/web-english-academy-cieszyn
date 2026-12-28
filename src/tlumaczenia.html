@@ -10,6 +10,8 @@
 
   <link rel="stylesheet" href="css/wspolne.css">
   <link rel="stylesheet" href="css/tlumaczenia.css">
+  <script src="js/formularze.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body>
@@ -138,7 +140,8 @@
   <section class="formularz" id="wycena" aria-labelledby="wycena-tytul">
     <div class="formularz__karta">
       <h2 class="tytul" id="wycena-tytul">Wyceń tłumaczenie</h2>
-      <form class="formularz__pola" action="/api/formularz" method="post" data-formularz="wycena">
+      <form class="formularz__pola" action="/api/formularz" method="post">
+        <input type="hidden" name="formularz" value="wycena">
         <div>
           <label for="jezyk-oryginalu">Język oryginału</label>
           <input type="text" id="jezyk-oryginalu" name="jezyk_oryginalu" required placeholder="np. polski">
@@ -163,14 +166,36 @@
         <div>
           <label for="telefon">lub telefon</label>
           <input type="tel" id="telefon" name="telefon" autocomplete="tel">
+          <small class="formularz__uwaga">Numer spoza Polski podaj z&nbsp;kierunkowym, np.&nbsp;+420.</small>
         </div>
         <label class="formularz__zgoda">
           <input type="checkbox" name="zgoda" value="tak" required>
           <span>Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zapytanie. <a href="polityka-prywatnosci.html">Polityka prywatności</a></span>
         </label>
-        <button class="formularz__wyslij" type="submit">Wyślij zapytanie <span aria-hidden="true">→</span></button>
+        <div class="formularz__koniec">
+          <!-- Turnstile (antyspam), klucz jawny z panelu Cloudflare -->
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHGZCA6PzPB8XFB_" data-appearance="interaction-only"></div>
+          <button class="formularz__wyslij" type="submit">Wyślij zapytanie <span aria-hidden="true">→</span></button>
+          <p class="formularz__stan" role="status"></p>
+        </div>
       </form>
     </div>
+    <template id="dzieki">
+      <div class="formularz__dzieki">
+        <div>
+          <h2 class="tytul" id="wycena-tytul" tabindex="-1">Dziękujemy!</h2>
+          <p class="lead">Mamy Twoje zapytanie. Sprawdź, czy wszystko się zgadza. Jeśli nie, zadzwoń do&nbsp;nas.</p>
+        </div>
+        <dl>
+          <div><dt>Język oryginału</dt><dd data-pole="jezyk_oryginalu"></dd></div>
+          <div><dt>Tłumaczenie na</dt><dd data-pole="jezyk_docelowy"></dd></div>
+          <div><dt>Rodzaj tłumaczenia</dt><dd data-pole="rodzaj"></dd></div>
+          <div><dt>Imię</dt><dd data-pole="imie"></dd></div>
+          <div><dt>E-mail</dt><dd data-pole="email"></dd></div>
+          <div><dt>Telefon</dt><dd data-pole="telefon"></dd></div>
+        </dl>
+      </div>
+    </template>
     <p class="formularz__blok ciemne">Wolisz zadzwonić?<br><a href="tel:+48338510326">33 851 03 26</a><br><a href="mailto:biuro@englishacademy.com.pl">biuro@englishacademy.com.pl</a></p>
   </section>
 

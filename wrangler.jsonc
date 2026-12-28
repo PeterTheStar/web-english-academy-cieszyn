@@ -1,5 +1,12 @@
 {
   "name": "web-english-academy-cieszyn",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-23",
-  "assets": { "directory": "./src" }
+  "assets": {
+    "directory": "./src",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Zmienne ustawione w panelu Cloudflare zostają po wdrożeniu
+  "keep_vars": true
 }

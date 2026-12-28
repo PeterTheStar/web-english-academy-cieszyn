@@ -642,6 +642,7 @@ h1 {
 }
 
 .formularz__karta {
+  min-height: 28rem; /* z krótkim podziękowaniem nadal wyższa niż blok */
   margin-right: clamp(10rem, 22vw, 30rem);
   padding: var(--pole-pad);
   background: var(--papier);
@@ -706,15 +707,84 @@ h1 {
   line-height: 1.6;
 }
 
+/* Podpowiedź i błąd pod polem, stan wysyłki pod przyciskiem */
+.formularz__uwaga,
+.formularz__blad {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--tekst-2);
+  font-size: 0.85rem;
+}
+
+.formularz :is(.formularz__blad, .formularz__stan) {
+  color: var(--akcent-tekst);
+  font-size: 0.95rem;
+}
+
+.formularz :is(input, select)[aria-invalid] {
+  border-color: var(--akcent-tekst);
+}
+
+.formularz__koniec {
+  grid-column: 1 / -1;
+}
+
+.formularz__stan {
+  min-height: 1.5em; /* tekst nie przesuwa strony */
+  margin-top: 0.75rem;
+}
+
+/* Podziękowanie po wysłaniu, obok wpisane dane */
+.formularz__karta:has(.formularz__dzieki) {
+  display: grid;
+  align-items: center;
+}
+
+.formularz__dzieki {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 2rem clamp(2rem, 4vw, 4.5rem);
+  padding-right: clamp(4rem, 6vw, 8rem); /* miejsce na granatowy blok */
+}
+
+.formularz__dzieki .lead {
+  margin-top: 1.5rem;
+}
+
+.formularz__dzieki dl {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.formularz__dzieki dt {
+  color: var(--tekst-2);
+  font-size: 0.95rem;
+}
+
+.formularz__dzieki dd {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+  overflow-wrap: anywhere; /* długi e-mail */
+}
+
+.formularz .tytul:focus {
+  outline: none; /* fokus tylko dla czytników ekranu */
+}
+
 /* Przycisk wygląda jak odnośnik */
 .formularz__wyslij {
-  justify-self: start;
   padding: 0 0 0.3em;
   border: 0;
   color: var(--tekst);
   font-family: var(--serif);
   font-size: clamp(1.2rem, 1.5vw, 1.8rem);
   cursor: pointer;
+}
+
+.formularz__wyslij:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Granatowy blok na prawym rogu karty */
@@ -742,6 +812,7 @@ h1 {
    formularz wprost na kremie, blok pod nim */
 @media (max-width: 60rem) {
   .formularz__karta {
+    min-height: 0;
     margin-right: 0;
     padding: 0;
     background: none;
@@ -765,6 +836,11 @@ h1 {
 
   .formularz__zgoda {
     align-items: start;
+  }
+
+  .formularz__dzieki {
+    grid-template-columns: 1fr;
+    padding-right: 0;
   }
 
   .formularz__wyslij {
